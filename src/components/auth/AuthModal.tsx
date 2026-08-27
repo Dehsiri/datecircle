@@ -81,27 +81,27 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         )}
 
         {/* Brand Heart Emblem */}
-        <div className="w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+        <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center">
           <img
             src="/assets/datecircle-logo.svg"
             alt="Date Circle"
-            className="w-full h-full object-contain"
+            className="w-full h-full object-contain filter drop-shadow-xs"
           />
         </div>
 
         {mode === 'options' ? (
           <div>
-            <h2 className="text-xl font-bold text-slate-midnight mb-6">
-              {isSignUp ? 'Sign up to continue' : 'Welcome back'}
+            <h2 className="text-xl font-bold text-[#1A1D28] mb-7">
+              {isSignUp ? 'Sign up to continue' : 'Sign in to continue'}
             </h2>
 
             {/* Main Action Buttons */}
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <Button
                 onClick={() => setMode('email_form')}
                 fullWidth
                 size="lg"
-                className="bg-rose-primary hover:bg-rose-dark text-white rounded-2xl py-3.5 font-semibold text-sm shadow-sm"
+                className="bg-[#E53950] hover:bg-[#D42A42] text-white rounded-2xl py-4 font-semibold text-sm shadow-sm transition-all"
               >
                 Continue with email
               </Button>
@@ -111,30 +111,31 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 variant="outline"
                 fullWidth
                 size="lg"
-                className="border-gray-200 hover:bg-rose-50/50 text-rose-primary font-semibold rounded-2xl py-3.5 text-sm"
+                className="border border-gray-200 hover:bg-rose-50/40 text-[#E53950] font-semibold rounded-2xl py-4 text-sm bg-white"
               >
                 Use phone number
               </Button>
             </div>
 
             {/* Social Divider */}
-            <div className="relative my-6">
+            <div className="relative my-7">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-100"></div>
+                <div className="w-full border-t border-gray-200"></div>
               </div>
               <div className="relative flex justify-center text-xs">
-                <span className="bg-white px-3 text-gray-400 font-medium">
+                <span className="bg-white px-3 text-gray-500 font-medium">
                   or {isSignUp ? 'sign up with' : 'sign in with'}
                 </span>
               </div>
             </div>
 
-            {/* Social Buttons */}
+            {/* Social Buttons (3 rounded boxes with red icons) */}
             <div className="flex justify-center items-center gap-4 mb-8">
               {/* Facebook */}
               <button
                 onClick={() => handleSocialClick('facebook')}
-                className="w-12 h-12 rounded-2xl border border-gray-100 flex items-center justify-center text-rose-primary hover:bg-rose-50/50 hover:border-rose-100 transition-all active:scale-95 shadow-sm font-bold text-lg"
+                className="w-14 h-14 rounded-2xl border border-gray-200 flex items-center justify-center text-[#E53950] hover:bg-rose-50/40 hover:border-rose-200 transition-all active:scale-95 shadow-xs font-bold text-xl"
+                aria-label="Continue with Facebook"
               >
                 f
               </button>
@@ -142,7 +143,8 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {/* Google */}
               <button
                 onClick={() => handleSocialClick('google')}
-                className="w-12 h-12 rounded-2xl border border-gray-100 flex items-center justify-center text-rose-primary hover:bg-rose-50/50 hover:border-rose-100 transition-all active:scale-95 shadow-sm font-bold text-lg"
+                className="w-14 h-14 rounded-2xl border border-gray-200 flex items-center justify-center text-[#E53950] hover:bg-rose-50/40 hover:border-rose-200 transition-all active:scale-95 shadow-xs font-bold text-xl"
+                aria-label="Continue with Google"
               >
                 G
               </button>
@@ -150,30 +152,19 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               {/* Apple */}
               <button
                 onClick={() => handleSocialClick('apple')}
-                className="w-12 h-12 rounded-2xl border border-gray-100 flex items-center justify-center text-rose-primary hover:bg-rose-50/50 hover:border-rose-100 transition-all active:scale-95 shadow-sm font-bold text-lg"
+                className="w-14 h-14 rounded-2xl border border-gray-200 flex items-center justify-center text-[#E53950] hover:bg-rose-50/40 hover:border-rose-200 transition-all active:scale-95 shadow-xs font-bold text-2xl"
+                aria-label="Continue with Apple"
               >
                 
               </button>
             </div>
 
-            {/* Toggle Mode */}
-            <p className="text-xs text-gray-500 mb-6">
-              {isSignUp ? 'Already have an account? ' : "Don't have an account? "}
-              <button
-                onClick={() => setIsSignUp(!isSignUp)}
-                className="text-rose-primary font-bold hover:underline"
-              >
-                {isSignUp ? 'Sign in' : 'Create account'}
-              </button>
-            </p>
-
             {/* Legal Footers */}
-            <div className="flex justify-center items-center gap-4 text-[11px] text-gray-400">
-              <a href="#terms" className="hover:text-rose-primary transition-colors">
+            <div className="flex justify-center items-center gap-6 text-xs text-[#E53950] font-medium pt-2">
+              <a href="#terms" className="hover:underline">
                 Terms of use
               </a>
-              <span>•</span>
-              <a href="#privacy" className="hover:text-rose-primary transition-colors">
+              <a href="#privacy" className="hover:underline">
                 Privacy Policy
               </a>
             </div>

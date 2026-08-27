@@ -20,10 +20,10 @@ const SLIDES: Slide[] = [
     id: 1,
     title: 'Algorithm',
     desc: 'Users going through a vetting process to ensure you never match with bots.',
-    image: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
+    image: '/assets/onboarding-algorithm.jpg',
     previewImages: [
-      'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80',
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80',
+      '/assets/onboarding-matches.jpg',
+      '/assets/onboarding-algorithm.jpg',
       '/assets/abimbola-ayo.jpg',
     ],
   },
@@ -31,22 +31,22 @@ const SLIDES: Slide[] = [
     id: 2,
     title: 'Matches',
     desc: 'We match you with people that have a large array of similar interests.',
-    image: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=600&q=80',
+    image: '/assets/onboarding-matches.jpg',
     previewImages: [
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
-      'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=500&q=80',
-      '/assets/tedehs-persona.jpg',
+      '/assets/onboarding-algorithm.jpg',
+      '/assets/onboarding-matches.jpg',
+      '/assets/onboarding-premium.jpg',
     ],
   },
   {
     id: 3,
     title: 'Premium',
     desc: 'Sign up today and enjoy the first month of premium benefits on us.',
-    image: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80',
+    image: '/assets/onboarding-premium.jpg',
     previewImages: [
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80',
-      'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80',
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
+      '/assets/onboarding-matches.jpg',
+      '/assets/onboarding-premium.jpg',
+      '/assets/onboarding-algorithm.jpg',
     ],
   },
 ];
@@ -59,86 +59,96 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
 
   const slide = SLIDES[currentSlide];
 
-  const handleNext = () => {
-    if (currentSlide < SLIDES.length - 1) {
-      setCurrentSlide((prev) => prev + 1);
-    } else {
-      onGetStarted();
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-white flex flex-col justify-between p-6 max-w-md mx-auto relative overflow-hidden select-none">
+    <div className="h-full min-h-[92vh] sm:min-h-0 bg-white flex flex-col justify-between p-6 max-w-md mx-auto relative overflow-hidden select-none">
       {/* Top Status Bar Placeholder */}
-      <div className="flex justify-between items-center text-xs font-semibold text-gray-500 pt-2 px-2">
-        <span>9:41</span>
+      <div className="flex justify-between items-center text-xs font-semibold text-gray-800 pt-1 px-3">
+        <span className="font-semibold text-[13px]">9:41</span>
         <div className="flex items-center gap-1.5">
-          <span className="text-[10px]">●●●</span>
-          <span>5G</span>
-          <span>100%</span>
+          {/* Signal Bars */}
+          <div className="flex items-end gap-0.5 h-3">
+            <span className="w-0.5 h-1 bg-gray-900 rounded-xs"></span>
+            <span className="w-0.5 h-1.5 bg-gray-900 rounded-xs"></span>
+            <span className="w-0.5 h-2.5 bg-gray-900 rounded-xs"></span>
+            <span className="w-0.5 h-3 bg-gray-900 rounded-xs"></span>
+          </div>
+          {/* Wifi */}
+          <svg className="w-3.5 h-3.5 fill-gray-900" viewBox="0 0 24 24">
+            <path d="M12 18c-.8 0-1.5.7-1.5 1.5s.7 1.5 1.5 1.5 1.5-.7 1.5-1.5-.7-1.5-1.5-1.5zm-5.7-4.3c3.1-3.1 8.2-3.1 11.3 0l1.4-1.4c-3.9-3.9-10.2-3.9-14.1 0l1.4 1.4zm2.8 2.8c1.6-1.6 4.1-1.6 5.7 0l1.4-1.4c-2.3-2.3-6.2-2.3-8.5 0l1.4 1.4z" />
+          </svg>
+          {/* Battery */}
+          <div className="w-5 h-2.5 border border-gray-900 rounded-xs p-0.5 flex items-center">
+            <div className="w-full h-full bg-gray-900 rounded-2xs"></div>
+          </div>
         </div>
       </div>
 
       {/* Main Visual Carousel with 3-card stack */}
-      <div className="relative my-auto py-8">
+      <div className="relative my-auto py-4 flex flex-col items-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
-            initial={{ opacity: 0, x: 40 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -40 }}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.35, ease: 'easeInOut' }}
-            className="flex items-center justify-center gap-3 overflow-hidden px-4"
+            className="flex items-center justify-center gap-3 overflow-visible w-full px-2"
           >
             {/* Left Preview Card */}
-            <div className="w-20 h-52 rounded-2xl overflow-hidden opacity-40 transform scale-90 shrink-0 shadow-sm border border-gray-100">
+            <div
+              onClick={() => setCurrentSlide((prev) => (prev > 0 ? prev - 1 : 2))}
+              className="w-16 h-56 rounded-2xl overflow-hidden cursor-pointer opacity-90 transform -translate-x-2 shrink-0 shadow-sm"
+            >
               <img
                 src={slide.previewImages[0]}
-                alt="Preview"
-                className="w-full h-full object-cover"
+                alt="Previous"
+                className="w-full h-full object-cover rounded-2xl"
               />
             </div>
 
             {/* Center Main Card */}
-            <div className="w-56 h-72 rounded-3xl overflow-hidden shadow-card border-2 border-white ring-1 ring-black/5 shrink-0 z-10">
+            <div className="w-52 sm:w-56 h-72 sm:h-80 rounded-3xl overflow-hidden shadow-lg border border-gray-100 shrink-0 z-10">
               <img
                 src={slide.previewImages[1]}
                 alt={slide.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover rounded-3xl"
               />
             </div>
 
             {/* Right Preview Card */}
-            <div className="w-20 h-52 rounded-2xl overflow-hidden opacity-40 transform scale-90 shrink-0 shadow-sm border border-gray-100">
+            <div
+              onClick={() => setCurrentSlide((prev) => (prev < 2 ? prev + 1 : 0))}
+              className="w-16 h-56 rounded-2xl overflow-hidden cursor-pointer opacity-90 transform translate-x-2 shrink-0 shadow-sm"
+            >
               <img
                 src={slide.previewImages[2]}
-                alt="Preview"
-                className="w-full h-full object-cover"
+                alt="Next"
+                className="w-full h-full object-cover rounded-2xl"
               />
             </div>
           </motion.div>
         </AnimatePresence>
 
         {/* Title & Description */}
-        <div className="text-center mt-8 px-4">
-          <h2 className="text-2xl font-bold text-rose-primary tracking-tight">
+        <div className="text-center mt-7 px-4">
+          <h2 className="text-2xl font-bold text-[#E53950] tracking-tight">
             {slide.title}
           </h2>
-          <p className="mt-2.5 text-xs text-gray-500 max-w-xs mx-auto leading-relaxed">
+          <p className="mt-2 text-xs sm:text-[13px] text-gray-500 max-w-[260px] mx-auto leading-relaxed">
             {slide.desc}
           </p>
         </div>
 
         {/* Carousel Dots */}
-        <div className="flex justify-center items-center gap-2 mt-6">
+        <div className="flex justify-center items-center gap-1.5 mt-5">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
               onClick={() => setCurrentSlide(idx)}
-              className={`h-2 rounded-full transition-all duration-300 ${
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
                 idx === currentSlide
-                  ? 'w-6 bg-rose-primary'
-                  : 'w-2 bg-gray-200 hover:bg-gray-300'
+                  ? 'bg-[#E53950] w-2.5 h-2.5'
+                  : 'bg-gray-200 hover:bg-gray-300'
               }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
@@ -147,24 +157,24 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
       </div>
 
       {/* Bottom CTA Actions */}
-      <div className="space-y-4 pb-4">
-        <p className="text-center text-xs text-gray-600">
+      <div className="space-y-4 pb-2">
+        <p className="text-center text-xs text-gray-700">
           Already have an account?{' '}
           <button
             onClick={onSignIn}
-            className="text-rose-primary font-bold hover:underline"
+            className="text-[#E53950] font-bold hover:underline"
           >
             Sign in
           </button>
         </p>
 
         <Button
-          onClick={handleNext}
+          onClick={onGetStarted}
           fullWidth
           size="lg"
-          className="bg-rose-primary hover:bg-rose-dark text-white rounded-2xl py-4 font-semibold shadow-md"
+          className="bg-[#B82828] hover:bg-[#A32222] text-white rounded-2xl py-4 font-semibold text-sm shadow-md transition-all active:scale-[0.99]"
         >
-          {currentSlide === SLIDES.length - 1 ? 'Create an account' : 'Next'}
+          Create an account
         </Button>
       </div>
     </div>

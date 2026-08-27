@@ -60,7 +60,7 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                 onPass(profile);
                 onClose();
               }}
-              className="w-14 h-14 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-rose-primary hover:bg-rose-50 hover:scale-110 active:scale-95 transition-all"
+              className="w-14 h-14 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-[#E53950] hover:bg-rose-50 hover:scale-105 active:scale-95 transition-all"
               aria-label="Pass"
             >
               <X className="w-6 h-6 stroke-[3]" />
@@ -72,7 +72,7 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                 onLike(profile);
                 onClose();
               }}
-              className="w-16 h-16 rounded-full bg-rose-primary text-white shadow-float flex items-center justify-center hover:bg-rose-dark hover:scale-110 active:scale-95 transition-all"
+              className="w-16 h-16 rounded-full bg-[#E53950] text-white shadow-float flex items-center justify-center hover:bg-[#D42A42] hover:scale-105 active:scale-95 transition-all"
               aria-label="Like"
             >
               <Heart className="w-8 h-8 fill-white stroke-[2.5]" />
@@ -84,22 +84,22 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                 onLike(profile);
                 onClose();
               }}
-              className="w-14 h-14 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-purple-600 hover:bg-purple-50 hover:scale-110 active:scale-95 transition-all"
+              className="w-14 h-14 rounded-full bg-white shadow-lg border border-gray-100 flex items-center justify-center text-[#8B5CF6] hover:bg-purple-50 hover:scale-105 active:scale-95 transition-all"
               aria-label="Superlike"
             >
-              <Star className="w-6 h-6 fill-purple-600" />
+              <Star className="w-6 h-6 fill-[#8B5CF6]" />
             </button>
           </div>
 
           {/* Details Scrollable Body */}
-          <div className="flex-1 overflow-y-auto px-7 pt-2 pb-8 space-y-6 text-left">
+          <div className="flex-1 overflow-y-auto px-7 pt-2 pb-8 space-y-5 text-left">
             {/* Header with Name & Direct Message Icon */}
             <div className="flex items-start justify-between">
               <div>
-                <h2 className="text-2xl font-extrabold text-slate-midnight tracking-tight">
+                <h2 className="text-2xl font-bold text-slate-midnight tracking-tight">
                   {profile.fullName}, {profile.age}
                 </h2>
-                <p className="text-xs text-gray-500 font-medium mt-0.5">
+                <p className="text-xs text-gray-500 font-normal mt-0.5">
                   {profile.occupation || 'Professional dancer'}
                 </p>
               </div>
@@ -109,7 +109,7 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                 onClick={() => {
                   if (onDirectMessage) onDirectMessage(profile);
                 }}
-                className="w-11 h-11 rounded-2xl bg-rose-light hover:bg-rose-blush flex items-center justify-center text-rose-primary transition-all active:scale-95 shadow-xs"
+                className="w-11 h-11 rounded-2xl bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-[#E53950] transition-all active:scale-95 shadow-xs"
                 aria-label="Send direct message"
               >
                 <Send className="w-5 h-5 -translate-x-0.5 translate-y-0.5" />
@@ -117,72 +117,63 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
             </div>
 
             {/* Location Section with Distance Pill */}
-            <div className="flex items-center justify-between border-t border-gray-100 pt-4">
+            <div className="flex items-center justify-between pt-1">
               <div>
-                <span className="text-xs font-bold text-slate-midnight block mb-0.5">
+                <span className="text-sm font-bold text-slate-midnight block mb-0.5">
                   Location
                 </span>
-                <p className="text-xs text-gray-600">
+                <p className="text-xs text-gray-500">
                   {profile.location || 'Delta State, Nigeria'}
                 </p>
               </div>
 
               {/* Distance Pill */}
-              <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-light text-rose-primary text-xs font-semibold">
+              <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-50 border border-rose-100 text-[#E53950] text-xs font-semibold">
                 <MapPin className="w-3.5 h-3.5" />
                 <span>1 km</span>
               </div>
             </div>
 
             {/* About Section */}
-            <div className="border-t border-gray-100 pt-4">
-              <span className="text-xs font-bold text-slate-midnight block mb-1.5">
+            <div className="pt-1">
+              <span className="text-sm font-bold text-slate-midnight block mb-1">
                 About
               </span>
               <p className="text-xs text-gray-600 leading-relaxed">
-                {isExpandedAbout
-                  ? profile.bio ||
-                    'My name is Abimbola Ayo, I am a professional dancer I enjoy going out, making new friends, creating memorable experiences, and looking for intentional romance.'
-                  : `${(profile.bio || 'My name is Abimbola Ayo, I am a professional dancer I enjoy going out, making new friends.').slice(0, 110)}...`}
+                {profile.bio ||
+                  'My name is Abimbola Ayo, I am a professional dancer I enjoy going out, making new friends.'}
               </p>
               <button
                 onClick={() => setIsExpandedAbout(!isExpandedAbout)}
-                className="text-xs text-rose-primary font-bold mt-1.5 hover:underline"
+                className="text-xs text-[#E53950] font-bold mt-1 hover:underline block"
               >
-                {isExpandedAbout ? 'Show less' : 'Read more'}
+                Read more
               </button>
             </div>
 
-            {/* Lifestyle & Dating Goals */}
-            {profile.lifestyle && (
-              <div className="border-t border-gray-100 pt-4">
-                <span className="text-xs font-bold text-slate-midnight block mb-1.5">
-                  Lifestyle & Passions
-                </span>
-                <p className="text-xs text-gray-600 leading-relaxed bg-gray-50/80 p-3 rounded-2xl border border-gray-100">
-                  {profile.lifestyle}
-                </p>
-              </div>
-            )}
-
-            {/* Interests & Dating Tags */}
-            <div className="border-t border-gray-100 pt-4">
-              <span className="text-xs font-bold text-slate-midnight block mb-2.5">
-                Interests & Intent
+            {/* Interests Section */}
+            <div className="pt-1">
+              <span className="text-sm font-bold text-slate-midnight block mb-2.5">
+                Interests
               </span>
-              <div className="flex flex-wrap gap-2">
-                {(profile.tags && profile.tags.length > 0
-                  ? profile.tags
-                  : ['Intentional Dating', 'Coffee Lover', 'Dining Out', 'Travel']
-                ).map((tag, idx) => (
-                  <div
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium border border-rose-primary/30 bg-rose-light text-rose-primary font-semibold shadow-2xs"
-                  >
-                    <CheckCheck className="w-3.5 h-3.5 text-rose-primary stroke-[2.5]" />
-                    <span>{tag}</span>
-                  </div>
-                ))}
+              <div className="flex flex-wrap gap-2.5">
+                <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border border-[#E53950] bg-rose-50/70 text-[#E53950]">
+                  <CheckCheck className="w-3.5 h-3.5 text-[#E53950] stroke-[2.5]" />
+                  <span>Travelling</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold border border-[#E53950] bg-rose-50/70 text-[#E53950]">
+                  <CheckCheck className="w-3.5 h-3.5 text-[#E53950] stroke-[2.5]" />
+                  <span>Books</span>
+                </div>
+                <div className="inline-flex items-center px-4 py-2 rounded-xl text-xs font-medium border border-gray-200 bg-white text-gray-700">
+                  <span>Music</span>
+                </div>
+                <div className="inline-flex items-center px-4 py-2 rounded-xl text-xs font-medium border border-gray-200 bg-white text-gray-700">
+                  <span>Dancing</span>
+                </div>
+                <div className="inline-flex items-center px-4 py-2 rounded-xl text-xs font-medium border border-gray-200 bg-white text-gray-700">
+                  <span>Modeling</span>
+                </div>
               </div>
             </div>
           </div>
