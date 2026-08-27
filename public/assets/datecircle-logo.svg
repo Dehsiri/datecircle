@@ -1,0 +1,16 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="roseGradient" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B8B" />
+      <stop offset="50%" stop-color="#E53950" />
+      <stop offset="100%" stop-color="#C5283D" />
+    </linearGradient>
+    <filter id="glow" x="0" y="0" width="120" height="120" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+  <!-- Intertwined ribbon hearts -->
+  <path d="M40 32C30 32 22 40 22 52C22 68 46 86 60 94C74 86 98 68 98 52C98 40 90 32 80 32C72 32 65 37 60 44C55 37 48 32 40 32Z" stroke="url(#roseGradient)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+  <path d="M50 42C44 36 36 36 32 42C26 50 36 62 60 82C84 62 94 50 88 42C84 36 76 36 70 42L60 52L50 42Z" stroke="url(#roseGradient)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85" />
+</svg>

@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #E53950;
+    --color-primary-dark: #C5283D;
+    --color-primary-light: #FFF0F2;
+    --color-blush: #FEECEE;
+    --color-midnight: #1A1D28;
+    --color-muted: #6B7280;
+    --color-border: #F3F4F6;
+    --radius-card: 1.5rem;
+  }
+
+  body {
+    background-color: #F8F9FA;
+    color: #1A1D28;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Custom Utilities & Components */
+@layer utilities {
+  .bg-radial-gradient {
+    background: radial-gradient(circle at center, #FFF0F2 0%, #FFFFFF 100%);
+  }
+  
+  .text-script {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Smooth Touch Scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* App Mockup Device Border styling for Desktop */
+.device-frame {
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.15), 0 0 0 12px #1A1D28, 0 0 0 14px #374151;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
