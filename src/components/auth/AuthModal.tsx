@@ -1,255 +1,53 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useAuth } from '../../context/AuthContext';
-import { Button } from '../ui/Button';
-import { Input } from '../ui/Input';
-import { Mail, Phone, Lock, User, ArrowLeft } from 'lucide-react';
+import { AuthFlow, AuthScreenStep } from './AuthFlow';
+import { X } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialMode?: 'signin' | 'signup';
+  initialStep?: AuthScreenStep;
 }
 
 export const AuthModal: React.FC<AuthModalProps> = ({
   isOpen,
   onClose,
   initialMode = 'signup',
+  initialStep = 'landing',
 }) => {
-  const { signIn, signUp } = useAuth();
-  const [mode, setMode] = useState<'options' | 'email_form' | 'phone_form'>(
-    'options'
-  );
-  const [isSignUp, setIsSignUp] = useState<boolean>(initialMode === 'signup');
-  const [email, setEmail] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
-  const [fullName, setFullName] = useState<string>('');
-  const [phone, setPhone] = useState<string>('');
-  const [error, setError] = useState<string>('');
-  const [isLoading, setIsLoading] = useState<boolean>(false);
-
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setIsLoading(true);
-
-    try {
-      if (isSignUp) {
-        if (!fullName.trim()) {
-          setError('Please enter your full name');
-          setIsLoading(false);
-          return;
-        }
-        await signUp(email, fullName);
-      } else {
-        await signIn(email);
-      }
-      onClose();
-    } catch (err: any) {
-      setError(err?.message || 'Authentication failed. Please try again.');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleSocialClick = async (provider: string) => {
-    setIsLoading(true);
-    // Instant demo login with provider
-    await signIn(`demo.${provider.toLowerCase()}@datecircle.com`);
-    setIsLoading(false);
-    onClose();
-  };
-
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="bg-white w-full max-w-sm rounded-4xl p-7 shadow-modal relative overflow-hidden text-center"
-      >
-        {/* Back Button if in Subform */}
-        {mode !== 'options' && (
+    <AnimatePresence>
+      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          transition={{ duration: 0.25 }}
+          className="bg-white w-full max-w-md h-full sm:h-[88vh] sm:max-h-[720px] rounded-none sm:rounded-4xl shadow-2xl relative overflow-hidden flex flex-col"
+        >
+          {/* Close button for modal dismiss */}
           <button
-            onClick={() => setMode('options')}
-            className="absolute top-6 left-6 p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
+            onClick={onClose}
+            className="absolute top-4 right-4 z-20 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 flex items-center justify-center transition-colors active:scale-95 cursor-pointer"
+            aria-label="Close modal"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
-        )}
 
-        {/* Brand Heart Emblem */}
-        <div className="w-20 h-20 mx-auto mb-6 flex items-center justify-center">
-          <img
-            src="/assets/datecircle-logo.svg"
-            alt="Date Circle"
-            className="w-full h-full object-contain filter drop-shadow-xs"
-          />
-        </div>
-
-        {mode === 'options' ? (
-          <div>
-            <h2 className="text-xl font-bold text-[#1A1D28] mb-7">
-              {isSignUp ? 'Sign up to continue' : 'Sign in to continue'}
-            </h2>
-
-            {/* Main Action Buttons */}
-            <div className="space-y-3.5">
-              <Button
-                onClick={() => setMode('email_form')}
-                fullWidth
-                size="lg"
-                className="bg-[#E53950] hover:bg-[#D42A42] text-white rounded-2xl py-4 font-semibold text-sm shadow-sm transition-all"
-              >
-                Continue with email
-              </Button>
-
-              <Button
-                onClick={() => setMode('phone_form')}
-                variant="outline"
-                fullWidth
-                size="lg"
-                className="border border-gray-200 hover:bg-rose-50/40 text-[#E53950] font-semibold rounded-2xl py-4 text-sm bg-white"
-              >
-                Use phone number
-              </Button>
-            </div>
-
-            {/* Social Divider */}
-            <div className="relative my-7">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200"></div>
-              </div>
-              <div className="relative flex justify-center text-xs">
-                <span className="bg-white px-3 text-gray-500 font-medium">
-                  or {isSignUp ? 'sign up with' : 'sign in with'}
-                </span>
-              </div>
-            </div>
-
-            {/* Social Buttons (3 rounded boxes with red icons) */}
-            <div className="flex justify-center items-center gap-4 mb-8">
-              {/* Facebook */}
-              <button
-                onClick={() => handleSocialClick('facebook')}
-                className="w-14 h-14 rounded-2xl border border-gray-200 flex items-center justify-center text-[#E53950] hover:bg-rose-50/40 hover:border-rose-200 transition-all active:scale-95 shadow-xs font-bold text-xl"
-                aria-label="Continue with Facebook"
-              >
-                f
-              </button>
-
-              {/* Google */}
-              <button
-                onClick={() => handleSocialClick('google')}
-                className="w-14 h-14 rounded-2xl border border-gray-200 flex items-center justify-center text-[#E53950] hover:bg-rose-50/40 hover:border-rose-200 transition-all active:scale-95 shadow-xs font-bold text-xl"
-                aria-label="Continue with Google"
-              >
-                G
-              </button>
-
-              {/* Apple */}
-              <button
-                onClick={() => handleSocialClick('apple')}
-                className="w-14 h-14 rounded-2xl border border-gray-200 flex items-center justify-center text-[#E53950] hover:bg-rose-50/40 hover:border-rose-200 transition-all active:scale-95 shadow-xs font-bold text-2xl"
-                aria-label="Continue with Apple"
-              >
-                
-              </button>
-            </div>
-
-            {/* Legal Footers */}
-            <div className="flex justify-center items-center gap-6 text-xs text-[#E53950] font-medium pt-2">
-              <a href="#terms" className="hover:underline">
-                Terms of use
-              </a>
-              <a href="#privacy" className="hover:underline">
-                Privacy Policy
-              </a>
-            </div>
+          {/* Render Full Flow */}
+          <div className="flex-1 overflow-y-auto no-scrollbar">
+            <AuthFlow
+              initialStep={initialStep}
+              initialMode={initialMode}
+              onSuccess={onClose}
+              onClose={onClose}
+            />
           </div>
-        ) : mode === 'email_form' ? (
-          <form onSubmit={handleSubmit} className="space-y-4 text-left">
-            <h3 className="text-lg font-bold text-center text-slate-midnight mb-2">
-              {isSignUp ? 'Create your Account' : 'Sign in with Email'}
-            </h3>
-
-            {isSignUp && (
-              <Input
-                label="Full Name"
-                placeholder="e.g. Jake Adeleke"
-                value={fullName}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => setFullName(e.target.value)}
-                icon={<User className="w-4 h-4" />}
-                required
-              />
-            )}
-
-            <Input
-              label="Email Address"
-              type="email"
-              placeholder="you@example.com"
-              value={email}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
-              icon={<Mail className="w-4 h-4" />}
-              required
-            />
-
-            <Input
-              label="Password"
-              type="password"
-              placeholder="••••••••"
-              value={password}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPassword(e.target.value)}
-              icon={<Lock className="w-4 h-4" />}
-              required
-            />
-
-            {error && <p className="text-xs text-red-500 font-medium">{error}</p>}
-
-            <Button
-              type="submit"
-              fullWidth
-              size="lg"
-              isLoading={isLoading}
-              className="mt-4 bg-rose-primary text-white rounded-2xl py-3.5 font-semibold"
-            >
-              {isSignUp ? 'Get Started' : 'Sign In'}
-            </Button>
-          </form>
-        ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 text-left">
-            <h3 className="text-lg font-bold text-center text-slate-midnight mb-2">
-              Phone Number Login
-            </h3>
-
-            <Input
-              label="Mobile Number"
-              type="tel"
-              placeholder="+234 801 234 5678"
-              value={phone}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setPhone(e.target.value)}
-              icon={<Phone className="w-4 h-4" />}
-              required
-            />
-
-            <p className="text-[11px] text-gray-500 text-center leading-normal">
-              We will send a 4-digit SMS verification code to verify your phone number.
-            </p>
-
-            <Button
-              type="submit"
-              fullWidth
-              size="lg"
-              isLoading={isLoading}
-              className="mt-4 bg-rose-primary text-white rounded-2xl py-3.5 font-semibold"
-            >
-              Send Security Code
-            </Button>
-          </form>
-        )}
-      </motion.div>
-    </div>
+        </motion.div>
+      </div>
+    </AnimatePresence>
   );
 };

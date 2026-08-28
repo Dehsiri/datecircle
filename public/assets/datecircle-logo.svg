@@ -1,16 +1,47 @@
-<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="roseGradient" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ribbonGrad" x1="50" y1="40" x2="190" y2="200" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FF6B8B" />
-      <stop offset="50%" stop-color="#E53950" />
-      <stop offset="100%" stop-color="#C5283D" />
+      <stop offset="40%" stop-color="#E94057" />
+      <stop offset="100%" stop-color="#C2183D" />
     </linearGradient>
-    <filter id="glow" x="0" y="0" width="120" height="120" filterUnits="userSpaceOnUse">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <linearGradient id="ribbonFrontGrad" x1="80" y1="80" x2="160" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5B7E" />
+      <stop offset="60%" stop-color="#E94057" />
+      <stop offset="100%" stop-color="#9E1032" />
+    </linearGradient>
+    <filter id="softGlow" x="0" y="0" width="240" height="240" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#E94057" flood-opacity="0.24" />
     </filter>
   </defs>
-  <!-- Intertwined ribbon hearts -->
-  <path d="M40 32C30 32 22 40 22 52C22 68 46 86 60 94C74 86 98 68 98 52C98 40 90 32 80 32C72 32 65 37 60 44C55 37 48 32 40 32Z" stroke="url(#roseGradient)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-  <path d="M50 42C44 36 36 36 32 42C26 50 36 62 60 82C84 62 94 50 88 42C84 36 76 36 70 42L60 52L50 42Z" stroke="url(#roseGradient)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.85" />
+  <g filter="url(#softGlow)">
+    <!-- Back strand: Left bottom tail up through right lobe to center cleft -->
+    <path 
+      d="M92 188 C100 172 114 144 135 116 C158 84 176 70 176 50 C176 30 156 18 136 20 C120 22 108 34 100 46" 
+      stroke="url(#ribbonGrad)" 
+      stroke-width="16" 
+      stroke-linecap="round" 
+      stroke-linejoin="round"
+      fill="none"
+      transform="translate(20, 14)"
+    />
+    <!-- Front strand: Center cleft through left lobe, crossing down to right bottom tail -->
+    <path 
+      d="M100 46 C92 34 80 22 64 20 C44 18 24 30 24 50 C24 70 42 84 65 116 C86 144 100 172 108 188" 
+      stroke="url(#ribbonFrontGrad)" 
+      stroke-width="16" 
+      stroke-linecap="round" 
+      stroke-linejoin="round"
+      fill="none"
+      transform="translate(20, 14)"
+    />
+    <!-- Bottom ribbon apex crossing curve -->
+    <path
+      d="M112 202 C116 208 120 211 124 211 C128 211 132 208 136 202"
+      stroke="url(#ribbonFrontGrad)"
+      stroke-width="16"
+      stroke-linecap="round"
+      fill="none"
+    />
+  </g>
 </svg>

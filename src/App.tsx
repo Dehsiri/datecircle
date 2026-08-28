@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DatingProvider, useDating } from './context/DatingContext';
-import { ResponsiveFrame } from './components/layout/ResponsiveFrame';
+import { ResponsiveFrame, ScreenPreviewMode } from './components/layout/ResponsiveFrame';
 import { AppHeader } from './components/layout/AppHeader';
 import { BottomNav } from './components/layout/BottomNav';
 import { SplashScreen } from './components/onboarding/SplashScreen';
 import { WalkthroughCarousel } from './components/onboarding/WalkthroughCarousel';
 import { AuthModal } from './components/auth/AuthModal';
+import { AuthLandingScreen } from './components/auth/AuthLandingScreen';
+import { PhoneInputScreen } from './components/auth/PhoneInputScreen';
+import { PhoneVerificationScreen } from './components/auth/PhoneVerificationScreen';
 import { SwipeCard } from './components/discovery/SwipeCard';
 import { ActionControls } from './components/discovery/ActionControls';
 import { ProfileDetailModal } from './components/discovery/ProfileDetailModal';
@@ -22,7 +25,7 @@ import { Heart, RefreshCw } from 'lucide-react';
 import { Button } from './components/ui/Button';
 
 const MainAppContent: React.FC = () => {
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, signIn, signUp } = useAuth();
   const {
     activeTab,
     discoverProfiles,
@@ -41,16 +44,97 @@ const MainAppContent: React.FC = () => {
   const [authInitialMode, setAuthInitialMode] = useState<'signin' | 'signup'>('signup');
   const [selectedProfileForDetails, setSelectedProfileForDetails] = useState<UserProfile | null>(null);
   const [isPreferencesOpen, setIsPreferencesOpen] = useState(false);
+  
+  // Screen Preview selector state (allows direct jumping to any attached screen)
+  const [screenPreviewOverride, setScreenPreviewOverride] = useState<ScreenPreviewMode | null>(null);
+  const [previewPhone, setPreviewPhone] = useState('+234 7089904578');
 
   // 1. Splash Screen
   if (!hasCompletedSplash) {
     return <SplashScreen onComplete={() => setHasCompletedSplash(true)} />;
   }
 
-  // 2. Onboarding / Auth Gate
-  if (!isAuthenticated) {
+  // Determine which screen is active for preview or natural flow
+  const currentPreviewState: ScreenPreviewMode = screenPreviewOverride || (isAuthenticated ? 'app' : 'walkthrough');
+
+  // Direct Screen Previews (when selected via top bar or deep linked)
+  if (screenPreviewOverride === 'landing') {
     return (
-      <ResponsiveFrame>
+      <ResponsiveFrame
+        currentScreenPreview="landing"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
+        <AuthLandingScreen
+          isSignUp={true}
+          onContinueWithEmail={() => {
+            setAuthInitialMode('signup');
+            setIsAuthModalOpen(true);
+          }}
+          onUsePhoneNumber={() => setScreenPreviewOverride('phone_input')}
+          onSocialLogin={async (p) => {
+            await signIn(`demo.${p.toLowerCase()}@datecircle.com`);
+            setScreenPreviewOverride(null);
+          }}
+          onToggleMode={() => {}}
+        />
+        <AuthModal
+          isOpen={isAuthModalOpen}
+          onClose={() => setIsAuthModalOpen(false)}
+          initialMode={authInitialMode}
+          initialStep="email_form"
+        />
+      </ResponsiveFrame>
+    );
+  }
+
+  if (screenPreviewOverride === 'phone_input') {
+    return (
+      <ResponsiveFrame
+        currentScreenPreview="phone_input"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
+        <PhoneInputScreen
+          initialPhone="7089904578"
+          onBack={() => setScreenPreviewOverride('landing')}
+          onContinue={(enteredPhone) => {
+            setPreviewPhone(enteredPhone);
+            setScreenPreviewOverride('phone_verification');
+          }}
+        />
+      </ResponsiveFrame>
+    );
+  }
+
+  if (screenPreviewOverride === 'phone_verification') {
+    return (
+      <ResponsiveFrame
+        currentScreenPreview="phone_verification"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
+        <PhoneVerificationScreen
+          phoneNumber={previewPhone}
+          initialCode="799"
+          onBack={() => setScreenPreviewOverride('phone_input')}
+          onVerified={async (code) => {
+            await signIn('demo.phone@datecircle.com');
+            setScreenPreviewOverride(null);
+          }}
+        />
+      </ResponsiveFrame>
+    );
+  }
+
+  // 2. Onboarding / Auth Gate (when not logged in and not in direct override)
+  if (!isAuthenticated && screenPreviewOverride !== 'app') {
+    return (
+      <ResponsiveFrame
+        currentScreenPreview="walkthrough"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
         <WalkthroughCarousel
           onGetStarted={() => {
             setAuthInitialMode('signup');
@@ -65,6 +149,7 @@ const MainAppContent: React.FC = () => {
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
           initialMode={authInitialMode}
+          initialStep="landing"
         />
       </ResponsiveFrame>
     );
@@ -72,7 +157,17 @@ const MainAppContent: React.FC = () => {
 
   // 3. Authenticated App Experience
   return (
-    <ResponsiveFrame>
+    <ResponsiveFrame
+      currentScreenPreview={screenPreviewOverride || 'app'}
+      onSelectScreenPreview={(m) => {
+        if (m === 'app') {
+          setScreenPreviewOverride(null);
+        } else {
+          setScreenPreviewOverride(m);
+        }
+      }}
+      onReplaySplash={() => setHasCompletedSplash(false)}
+    >
       {/* Header */}
       <AppHeader onOpenPreferences={() => setIsPreferencesOpen(true)} />
 
@@ -186,6 +281,13 @@ const MainAppContent: React.FC = () => {
       <PreferencesModal
         isOpen={isPreferencesOpen}
         onClose={() => setIsPreferencesOpen(false)}
+      />
+
+      {/* Auth Modal for switching accounts */}
+      <AuthModal
+        isOpen={isAuthModalOpen}
+        onClose={() => setIsAuthModalOpen(false)}
+        initialMode={authInitialMode}
       />
     </ResponsiveFrame>
   );
