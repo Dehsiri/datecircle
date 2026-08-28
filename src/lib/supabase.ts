@@ -49,7 +49,13 @@ function setStored<T>(key: string, value: T): void {
 export const dbService = {
   // 1. Current User Profile
   getCurrentUser(): UserProfile {
-    return getStored<UserProfile>(STORAGE_KEYS.CURRENT_USER, INITIAL_USER_PROFILE);
+    const user = getStored<UserProfile>(STORAGE_KEYS.CURRENT_USER, INITIAL_USER_PROFILE);
+    if (!user.avatarUrl || user.avatarUrl.includes('unsplash.com')) {
+      user.avatarUrl = INITIAL_USER_PROFILE.avatarUrl;
+      user.photos = INITIAL_USER_PROFILE.photos;
+      setStored(STORAGE_KEYS.CURRENT_USER, user);
+    }
+    return user;
   },
 
   updateCurrentUser(profile: Partial<UserProfile>): UserProfile {
