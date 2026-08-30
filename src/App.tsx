@@ -16,6 +16,7 @@ import { ProfileDetailModal } from './components/discovery/ProfileDetailModal';
 import { MatchCelebrationModal } from './components/matching/MatchCelebrationModal';
 import { MatchesTab } from './components/matching/MatchesTab';
 import { DatesTab } from './components/dates/DatesTab';
+import { PlanDateScreen } from './components/dates/PlanDateScreen';
 import { ConversationList } from './components/messages/ConversationList';
 import { ChatThread } from './components/messages/ChatThread';
 import { ProfileView } from './components/profile/ProfileView';
@@ -28,6 +29,7 @@ const MainAppContent: React.FC = () => {
   const { user, isAuthenticated, signIn, signUp } = useAuth();
   const {
     activeTab,
+    setActiveTab,
     discoverProfiles,
     currentProfile,
     swipeProfile,
@@ -35,6 +37,7 @@ const MainAppContent: React.FC = () => {
     newMatch,
     closeMatchCelebration,
     openChat,
+    createDateInvite,
     refreshData,
     resetAllData,
   } = useDating();
@@ -121,6 +124,27 @@ const MainAppContent: React.FC = () => {
           onVerified={async (code) => {
             await signIn('demo.phone@datecircle.com');
             setScreenPreviewOverride(null);
+          }}
+        />
+      </ResponsiveFrame>
+    );
+  }
+
+  if (screenPreviewOverride === 'plan_date') {
+    return (
+      <ResponsiveFrame
+        currentScreenPreview="plan_date"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
+        <PlanDateScreen
+          onBack={() => setScreenPreviewOverride('app')}
+          onSendInvite={(data) => {
+            createDateInvite(data);
+          }}
+          onNavigateTab={(tab) => {
+            setActiveTab(tab);
+            setScreenPreviewOverride('app');
           }}
         />
       </ResponsiveFrame>

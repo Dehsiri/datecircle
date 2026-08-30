@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UserProfile, DateVibe } from '../../types';
-import { ArrowLeft, SlidersHorizontal, Utensils, Coffee, Film, Calendar, Clock } from 'lucide-react';
+import { ChevronLeft, SlidersHorizontal, Utensils, Coffee, Film, Check } from 'lucide-react';
 import { Button } from '../ui/Button';
 
 interface PlanDateModalProps {
@@ -35,7 +35,7 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
   const [dateFormatted, setDateFormatted] = useState<string>('Sat, Aug 26');
   const [timeFormatted, setTimeFormatted] = useState<string>('6:30 PM');
   const [note, setNote] = useState<string>(
-    'Excited to finally meet- I know a great spot near Delta Mall...'
+    '“Excited to fianlly meet- I know a great spot near Delta Mall....”'
   );
   const [isSent, setIsSent] = useState(false);
 
@@ -51,24 +51,24 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
       dateFormatted,
       timeFormatted,
       vibe: selectedVibe,
-      note: note.trim() || undefined,
+      note: note.replace(/^“|”$/g, '').trim() || undefined,
     });
     setIsSent(true);
     setTimeout(() => {
       setIsSent(false);
       onClose();
-    }, 1200);
+    }, 1400);
   };
 
   const vibes = [
     {
       id: 'Restaurant' as DateVibe,
-      label: 'Restaurant',
+      label: 'Resraurant',
       icon: Utensils,
     },
     {
       id: 'Coffee' as DateVibe,
-      label: 'Coffee',
+      label: 'Cofee',
       icon: Coffee,
     },
     {
@@ -88,74 +88,74 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
           className="bg-white w-full max-w-sm rounded-4xl p-6 shadow-modal relative overflow-hidden flex flex-col max-h-[92vh]"
         >
           {/* Top Navigation Bar */}
-          <div className="flex items-center justify-between pb-4 border-b border-gray-50">
+          <div className="flex items-center justify-between pb-3 border-b border-gray-100">
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center text-gray-700 hover:bg-gray-50 active:scale-95 transition-all"
+              className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-800 hover:bg-gray-50 active:scale-95 transition-all cursor-pointer shadow-2xs"
               aria-label="Back"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
             </button>
 
-            <h2 className="text-xl font-bold text-slate-midnight tracking-tight">
+            <h2 className="text-xl font-extrabold text-[#1A1D28] tracking-tight">
               Plan a Date
             </h2>
 
             <button
-              className="w-10 h-10 rounded-xl border border-gray-200 flex items-center justify-center text-rose-primary hover:bg-rose-50 active:scale-95 transition-all"
+              className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-[#EA4358] hover:bg-rose-50/50 active:scale-95 transition-all cursor-pointer shadow-2xs"
               aria-label="Filter"
             >
-              <SlidersHorizontal className="w-4 h-4" />
+              <SlidersHorizontal className="w-4 h-4 stroke-[2.2]" />
             </button>
           </div>
 
-          <div className="overflow-y-auto flex-1 py-4 space-y-5 text-left no-scrollbar">
+          <div className="overflow-y-auto flex-1 py-3 space-y-4 text-left no-scrollbar">
             {/* Partner Header Banner */}
-            <div className="bg-[#FDF2F4] rounded-2xl p-3.5 flex items-center gap-3">
+            <div className="bg-[#FDF2F4] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-2xs">
               <img
                 src={partner.avatarUrl || '/assets/abimbola-ayo.jpg'}
                 alt={partner.fullName}
-                className="w-10 h-10 rounded-full object-cover"
+                className="w-11 h-11 rounded-full object-cover shadow-2xs border border-white/80 shrink-0"
               />
               <div>
-                <p className="text-[12px] text-gray-500 font-normal">
+                <p className="text-[12px] text-gray-500 font-normal leading-tight">
                   Planing a date with
                 </p>
-                <h3 className="text-sm font-bold text-slate-midnight">
-                  {partner.fullName || 'Abimbola Ayo'}, {partner.age || 24}
+                <h3 className="text-sm font-bold text-[#1A1D28] tracking-tight mt-0.5">
+                  {partner.fullName || 'Ambibola Ayo'}, {partner.age || 24}
                 </h3>
               </div>
             </div>
 
             {/* Section: WHEN */}
             <div>
-              <span className="text-xs font-bold text-slate-midnight tracking-wider uppercase block mb-2">
+              <span className="text-xs font-bold text-[#1A1D28] tracking-wider uppercase block mb-2">
                 WHEN
               </span>
               <div className="grid grid-cols-2 gap-3">
                 {/* Date Box */}
-                <div className="border border-gray-200 rounded-2xl p-3.5 bg-[#F8F9FA]">
-                  <div className="text-[10px] text-[#6366F1] font-bold tracking-wider mb-1">
+                <div className="border border-gray-200/90 rounded-2xl p-3.5 bg-[#F8F9FA]">
+                  <div className="text-[10px] text-[#6366F1] font-bold tracking-wider mb-1 uppercase">
                     DATE
                   </div>
                   <input
                     type="text"
                     value={dateFormatted}
                     onChange={(e) => setDateFormatted(e.target.value)}
-                    className="w-full bg-transparent font-bold text-slate-midnight text-sm outline-none"
+                    className="w-full bg-transparent font-extrabold text-[#1A1D28] text-sm outline-none"
                   />
                 </div>
 
                 {/* Time Box */}
-                <div className="border border-gray-200 rounded-2xl p-3.5 bg-[#F8F9FA]">
-                  <div className="text-[10px] text-[#6366F1] font-bold tracking-wider mb-1">
+                <div className="border border-gray-200/90 rounded-2xl p-3.5 bg-[#F8F9FA]">
+                  <div className="text-[10px] text-[#6366F1] font-bold tracking-wider mb-1 uppercase">
                     TIME
                   </div>
                   <input
                     type="text"
                     value={timeFormatted}
                     onChange={(e) => setTimeFormatted(e.target.value)}
-                    className="w-full bg-transparent font-bold text-slate-midnight text-sm outline-none"
+                    className="w-full bg-transparent font-extrabold text-[#1A1D28] text-sm outline-none"
                   />
                 </div>
               </div>
@@ -163,105 +163,58 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
 
             {/* Section: PICK A VIBE */}
             <div>
-              <span className="text-xs font-bold text-slate-midnight tracking-wider uppercase block mb-2">
+              <span className="text-xs font-bold text-[#1A1D28] tracking-wider uppercase block mb-2">
                 PICK A VIBE
               </span>
               <div className="grid grid-cols-3 gap-2.5">
-                {/* Restaurant */}
-                <button
-                  onClick={() => setSelectedVibe('Restaurant')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition-all ${
-                    selectedVibe === 'Restaurant'
-                      ? 'border-2 border-[#E53950] bg-rose-50/70 shadow-xs'
-                      : 'border border-gray-200 bg-[#F3F4F6]'
-                  }`}
-                >
-                  <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center mb-1.5 ${
-                      selectedVibe === 'Restaurant'
-                        ? 'bg-[#E53950] text-white'
-                        : 'bg-gray-300 text-gray-500'
-                    }`}
-                  >
-                    <Utensils className="w-5 h-5" />
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${
-                      selectedVibe === 'Restaurant' ? 'text-[#E53950]' : 'text-gray-600'
-                    }`}
-                  >
-                    Resraurant
-                  </span>
-                </button>
-
-                {/* Coffee */}
-                <button
-                  onClick={() => setSelectedVibe('Coffee')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition-all ${
-                    selectedVibe === 'Coffee'
-                      ? 'border-2 border-[#E53950] bg-rose-50/70 shadow-xs'
-                      : 'border border-gray-200 bg-[#F3F4F6]'
-                  }`}
-                >
-                  <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center mb-1.5 ${
-                      selectedVibe === 'Coffee'
-                        ? 'bg-[#E53950] text-white'
-                        : 'bg-gray-300 text-gray-500'
-                    }`}
-                  >
-                    <Coffee className="w-5 h-5" />
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${
-                      selectedVibe === 'Coffee' ? 'text-[#E53950]' : 'text-gray-600'
-                    }`}
-                  >
-                    Cofee
-                  </span>
-                </button>
-
-                {/* Cinema */}
-                <button
-                  onClick={() => setSelectedVibe('Cinema')}
-                  className={`flex flex-col items-center justify-center p-3 rounded-2xl border transition-all ${
-                    selectedVibe === 'Cinema'
-                      ? 'border-2 border-[#E53950] bg-rose-50/70 shadow-xs'
-                      : 'border border-gray-200 bg-[#F3F4F6]'
-                  }`}
-                >
-                  <div
-                    className={`w-12 h-12 rounded-full flex items-center justify-center mb-1.5 ${
-                      selectedVibe === 'Cinema'
-                        ? 'bg-[#E53950] text-white'
-                        : 'bg-gray-300 text-gray-500'
-                    }`}
-                  >
-                    <Film className="w-5 h-5" />
-                  </div>
-                  <span
-                    className={`text-xs font-bold ${
-                      selectedVibe === 'Cinema' ? 'text-[#E53950]' : 'text-gray-600'
-                    }`}
-                  >
-                    Cinema
-                  </span>
-                </button>
+                {vibes.map((v) => {
+                  const Icon = v.icon;
+                  const isSelected = selectedVibe === v.id;
+                  return (
+                    <button
+                      key={v.id}
+                      type="button"
+                      onClick={() => setSelectedVibe(v.id)}
+                      className={`flex flex-col items-center justify-center p-3 rounded-2xl transition-all cursor-pointer ${
+                        isSelected
+                          ? 'border-2 border-[#EA4358] bg-[#FFF5F6] shadow-xs'
+                          : 'border border-gray-200/80 bg-[#F3F4F6] hover:bg-gray-200/60'
+                      }`}
+                    >
+                      <div
+                        className={`w-12 h-12 rounded-full flex items-center justify-center mb-1.5 transition-all ${
+                          isSelected
+                            ? 'bg-[#EA4358] text-white shadow-xs'
+                            : 'bg-[#C8CDD5] text-[#555E6C]'
+                        }`}
+                      >
+                        <Icon className="w-5 h-5 stroke-[2.2]" />
+                      </div>
+                      <span
+                        className={`text-xs font-bold transition-colors ${
+                          isSelected ? 'text-[#EA4358]' : 'text-gray-600'
+                        }`}
+                      >
+                        {v.label}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Section: NOTE (OPTTIONAL) */}
+            {/* Section: NOTE (OPTIONAL) */}
             <div>
-              <span className="text-xs font-bold text-slate-midnight tracking-wider uppercase block mb-2">
-                NOTE (OPTTIONAL)
+              <span className="text-xs font-bold text-[#1A1D28] tracking-wider uppercase block mb-2">
+                NOTE (OPTIONAL)
               </span>
-              <div className="border border-gray-200 rounded-2xl p-3.5 bg-[#F3F4F6]">
+              <div className="border border-gray-200/90 rounded-2xl p-3.5 bg-[#F3F4F6] focus-within:bg-white focus-within:border-[#EA4358] focus-within:ring-2 focus-within:ring-rose-100 transition-all">
                 <textarea
                   rows={2}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="“Excited to fianlly meet- I know a great spot near Delta Mall....”"
-                  className="w-full bg-transparent text-xs text-[#4B5563] outline-none resize-none leading-relaxed placeholder:text-gray-500 font-medium"
+                  className="w-full bg-transparent text-xs text-[#4B5563] outline-none resize-none leading-relaxed placeholder:text-gray-400 font-medium"
                 />
               </div>
             </div>
@@ -273,13 +226,18 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
               onClick={handleSend}
               fullWidth
               size="lg"
-              className="bg-[#E53950] hover:bg-[#D42A42] text-white rounded-2xl py-4 font-semibold text-sm shadow-md"
+              disabled={isSent}
+              className={`rounded-2xl py-4 font-bold text-sm text-white shadow-md shadow-rose-500/25 transition-all ${
+                isSent
+                  ? 'bg-emerald-600 hover:bg-emerald-700'
+                  : 'bg-[#EA4358] hover:bg-[#D42A42]'
+              }`}
             >
-              {isSent ? '✓ Invite Sent!' : 'Send Date Invite'}
+              {isSent ? '✓ Date Invite Sent!' : 'Send Date Invite'}
             </Button>
 
-            <p className="text-xs text-gray-500 font-medium">
-              {partner.fullName || 'Abimbola'} will confirm the time and place
+            <p className="text-[12px] text-gray-500 font-medium">
+              {partner.fullName.split(' ')[0] || 'Abimbola'} will confirm the time and place
             </p>
           </div>
         </motion.div>

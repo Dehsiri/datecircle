@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Smartphone, Monitor, Eye, Layers } from 'lucide-react';
 
-export type ScreenPreviewMode = 'app' | 'landing' | 'phone_input' | 'phone_verification' | 'walkthrough';
+export type ScreenPreviewMode = 'app' | 'landing' | 'phone_input' | 'phone_verification' | 'walkthrough' | 'plan_date';
 
 interface ResponsiveFrameProps {
   children: React.ReactNode;
@@ -76,6 +76,16 @@ export const ResponsiveFrame: React.FC<ResponsiveFrameProps> = ({
                 }`}
               >
                 Walkthrough
+              </button>
+              <button
+                onClick={() => onSelectScreenPreview('plan_date')}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  currentScreenPreview === 'plan_date'
+                    ? 'bg-[#E94057] text-white shadow-xs'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                Plan a Date
               </button>
               <button
                 onClick={() => onSelectScreenPreview('app')}
