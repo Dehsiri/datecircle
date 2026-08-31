@@ -1,9 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useDating } from '../../context/DatingContext';
 import { useAuth } from '../../context/AuthContext';
-import { ArrowLeft, Send, Calendar, Phone, Video, MoreVertical } from 'lucide-react';
+import { ArrowLeft, Send, Calendar, Phone, MoreVertical, ShieldAlert, Ban, Flag } from 'lucide-react';
 import { DateInviteCard } from '../dates/DateInviteCard';
 import { PlanDateModal } from '../dates/PlanDateModal';
+import { FlaggedChatScreen } from '../safety/FlaggedChatScreen';
+import { BlockedScreen } from '../safety/BlockedScreen';
+import { ReportModal } from '../safety/ReportModal';
 import { formatTime } from '../../lib/utils';
 
 export const ChatThread: React.FC = () => {
@@ -20,6 +23,10 @@ export const ChatThread: React.FC = () => {
 
   const [inputMessage, setInputMessage] = useState('');
   const [isPlanDateOpen, setIsPlanDateOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isReportModalOpen, setIsReportModalOpen] = useState(false);
+  const [isSafetyViewActive, setIsSafetyViewActive] = useState(false);
+  const [isBlockedState, setIsBlockedState] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -29,6 +36,33 @@ export const ChatThread: React.FC = () => {
   if (!activeConversation) return null;
 
   const partner = activeConversation.otherUser;
+
+  // 1. If conversation is blocked, show BlockedScreen
+  if (isBlockedState) {
+    return (
+      <BlockedScreen
+        partner={partner}
+        onDone={() => {
+          setIsBlockedState(false);
+          closeChat();
+        }}
+        onReport={() => setIsReportModalOpen(true)}
+      />
+    );
+  }
+
+  // 2. If safety review is triggered, show FlaggedChatScreen
+  if (isSafetyViewActive) {
+    return (
+      <FlaggedChatScreen
+        partner={partner}
+        onBack={() => setIsSafetyViewActive(false)}
+        onBlock={() => setIsBlockedState(true)}
+        onDismiss={() => setIsSafetyViewActive(false)}
+        onReport={() => setIsReportModalOpen(true)}
+      />
+    );
+  }
 
   const handleSend = (e: React.FormEvent) => {
     e.preventDefault();
@@ -67,8 +101,8 @@ export const ChatThread: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Header Actions with Integrated "Plan Date" */}
-        <div className="flex items-center gap-1.5">
+        {/* Right Header Actions with Integrated "Plan Date" and Safety Menu */}
+        <div className="flex items-center gap-1.5 relative">
           <button
             onClick={() => setIsPlanDateOpen(true)}
             className="flex items-center gap-1 bg-rose-light hover:bg-rose-blush text-rose-primary font-bold text-xs px-3 py-1.5 rounded-xl transition-all shadow-xs active:scale-95"
@@ -78,13 +112,57 @@ export const ChatThread: React.FC = () => {
             <span className="hidden sm:inline">Plan Date</span>
           </button>
 
-          <button className="p-2 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-50">
-            <Phone className="w-4 h-4" />
+          <button
+            onClick={() => setIsSafetyViewActive(true)}
+            className="p-2 text-rose-primary hover:bg-rose-50 rounded-full transition-colors"
+            title="Safety & Review"
+          >
+            <ShieldAlert className="w-4 h-4" />
           </button>
 
-          <button className="p-2 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-50">
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="p-2 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-50"
+            aria-label="More options"
+          >
             <MoreVertical className="w-4 h-4" />
           </button>
+
+          {/* More Options Dropdown */}
+          {isMenuOpen && (
+            <div className="absolute right-0 top-11 w-48 bg-white rounded-2xl shadow-xl border border-gray-100 py-1.5 z-30 text-left">
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setIsSafetyViewActive(true);
+                }}
+                className="w-full px-4 py-2.5 text-xs text-amber-700 hover:bg-amber-50/80 font-medium flex items-center gap-2.5"
+              >
+                <ShieldAlert className="w-3.5 h-3.5" />
+                <span>Flagged Message Review</span>
+              </button>
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setIsReportModalOpen(true);
+                }}
+                className="w-full px-4 py-2.5 text-xs text-gray-700 hover:bg-gray-50 font-medium flex items-center gap-2.5"
+              >
+                <Flag className="w-3.5 h-3.5 text-[#EA4358]" />
+                <span>Report Conversation</span>
+              </button>
+              <button
+                onClick={() => {
+                  setIsMenuOpen(false);
+                  setIsBlockedState(true);
+                }}
+                className="w-full px-4 py-2.5 text-xs text-rose-primary hover:bg-rose-50 font-medium flex items-center gap-2.5 border-t border-gray-100"
+              >
+                <Ban className="w-3.5 h-3.5" />
+                <span>Block {partner.fullName.split(' ')[0]}</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
@@ -189,6 +267,13 @@ export const ChatThread: React.FC = () => {
         onClose={() => setIsPlanDateOpen(false)}
         onSendInvite={createDateInvite}
         currentUserId={user?.id || 'current-user-001'}
+      />
+
+      {/* Report Modal */}
+      <ReportModal
+        isOpen={isReportModalOpen}
+        onClose={() => setIsReportModalOpen(false)}
+        targetName={partner.fullName}
       />
     </div>
   );

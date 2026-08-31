@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Smartphone, Monitor, Eye, Layers } from 'lucide-react';
 
-export type ScreenPreviewMode = 'app' | 'landing' | 'phone_input' | 'phone_verification' | 'walkthrough' | 'plan_date';
+export type ScreenPreviewMode = 'app' | 'landing' | 'phone_input' | 'phone_verification' | 'walkthrough' | 'plan_date' | 'flagged_chat' | 'blocked_screen';
 
 interface ResponsiveFrameProps {
   children: React.ReactNode;
@@ -86,6 +86,26 @@ export const ResponsiveFrame: React.FC<ResponsiveFrameProps> = ({
                 }`}
               >
                 Plan a Date
+              </button>
+              <button
+                onClick={() => onSelectScreenPreview('flagged_chat')}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  currentScreenPreview === 'flagged_chat'
+                    ? 'bg-[#E94057] text-white shadow-xs'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                Flagged Chat
+              </button>
+              <button
+                onClick={() => onSelectScreenPreview('blocked_screen')}
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                  currentScreenPreview === 'blocked_screen'
+                    ? 'bg-[#E94057] text-white shadow-xs'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                Blocked Screen
               </button>
               <button
                 onClick={() => onSelectScreenPreview('app')}

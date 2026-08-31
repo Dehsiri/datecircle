@@ -17,6 +17,8 @@ import { MatchCelebrationModal } from './components/matching/MatchCelebrationMod
 import { MatchesTab } from './components/matching/MatchesTab';
 import { DatesTab } from './components/dates/DatesTab';
 import { PlanDateScreen } from './components/dates/PlanDateScreen';
+import { FlaggedChatScreen } from './components/safety/FlaggedChatScreen';
+import { BlockedScreen } from './components/safety/BlockedScreen';
 import { ConversationList } from './components/messages/ConversationList';
 import { ChatThread } from './components/messages/ChatThread';
 import { ProfileView } from './components/profile/ProfileView';
@@ -146,6 +148,41 @@ const MainAppContent: React.FC = () => {
             setActiveTab(tab);
             setScreenPreviewOverride('app');
           }}
+        />
+      </ResponsiveFrame>
+    );
+  }
+
+  if (screenPreviewOverride === 'flagged_chat') {
+    return (
+      <ResponsiveFrame
+        currentScreenPreview="flagged_chat"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
+        <FlaggedChatScreen
+          onBack={() => setScreenPreviewOverride('app')}
+          onBlock={() => setScreenPreviewOverride('blocked_screen')}
+          onDismiss={() => setScreenPreviewOverride('app')}
+          onOpenSettings={() => setIsPreferencesOpen(true)}
+        />
+      </ResponsiveFrame>
+    );
+  }
+
+  if (screenPreviewOverride === 'blocked_screen') {
+    return (
+      <ResponsiveFrame
+        currentScreenPreview="blocked_screen"
+        onSelectScreenPreview={setScreenPreviewOverride}
+        onReplaySplash={() => setHasCompletedSplash(false)}
+      >
+        <BlockedScreen
+          onDone={() => {
+            setActiveTab('messages');
+            setScreenPreviewOverride('app');
+          }}
+          onOpenSettings={() => setIsPreferencesOpen(true)}
         />
       </ResponsiveFrame>
     );
