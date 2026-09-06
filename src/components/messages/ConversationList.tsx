@@ -12,10 +12,10 @@ export const ConversationList: React.FC = () => {
   );
 
   return (
-    <div className="flex flex-col h-full bg-white overflow-y-auto text-left">
+    <div className="flex flex-col h-full bg-white overflow-y-auto text-left no-scrollbar">
       {/* Header */}
-      <div className="p-4 border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-md z-10">
-        <h1 className="text-2xl font-extrabold text-slate-midnight tracking-tight mb-3">
+      <div className="p-3.5 sm:p-4 border-b border-gray-100 sticky top-0 bg-white/95 backdrop-blur-md z-10 shrink-0">
+        <h1 className="text-xl sm:text-2xl font-extrabold text-slate-midnight tracking-tight mb-2.5 sm:mb-3">
           Messages
         </h1>
 
@@ -27,39 +27,39 @@ export const ConversationList: React.FC = () => {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search matches or chats..."
-            className="w-full bg-gray-100/80 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-midnight outline-none focus:ring-2 focus:ring-rose-primary/20 placeholder:text-gray-400"
+            className="w-full bg-gray-100/80 rounded-xl pl-10 pr-4 py-2 sm:py-2.5 text-xs text-slate-midnight outline-none focus:ring-2 focus:ring-rose-primary/20 placeholder:text-gray-400"
           />
         </div>
       </div>
 
       {/* Top New Matches Carousel */}
       {matches.length > 0 && (
-        <div className="p-4 border-b border-gray-100">
-          <div className="flex items-center gap-1.5 mb-3">
+        <div className="p-3 sm:p-4 border-b border-gray-100 shrink-0">
+          <div className="flex items-center gap-1.5 mb-2.5 sm:mb-3">
             <Sparkles className="w-4 h-4 text-rose-primary" />
             <h3 className="text-xs font-bold text-slate-midnight uppercase tracking-wider">
               New Matches ({matches.length})
             </h3>
           </div>
 
-          <div className="flex gap-4 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex gap-3 sm:gap-4 overflow-x-auto no-scrollbar pb-1">
             {matches.map((match) => (
               <button
                 key={match.id}
                 onClick={() => openChat(`conv-${match.id}`)}
-                className="flex flex-col items-center gap-1.5 shrink-0 group focus:outline-none"
+                className="flex flex-col items-center gap-1 sm:gap-1.5 shrink-0 group focus:outline-none cursor-pointer"
               >
-                <div className="w-16 h-16 rounded-full p-0.5 border-2 border-rose-primary group-hover:scale-105 transition-all shadow-xs relative">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 border-2 border-rose-primary group-hover:scale-105 transition-all shadow-xs relative">
                   <img
                     src={match.otherUser.avatarUrl}
                     alt={match.otherUser.fullName}
                     className="w-full h-full rounded-full object-cover"
                   />
-                  <div className="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-rose-primary text-white flex items-center justify-center text-[9px] border border-white">
+                  <div className="absolute bottom-0 right-0 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-rose-primary text-white flex items-center justify-center text-[8px] sm:text-[9px] border border-white">
                     ❤️
                   </div>
                 </div>
-                <span className="text-[11px] font-bold text-slate-midnight truncate max-w-[64px]">
+                <span className="text-[10px] sm:text-[11px] font-bold text-slate-midnight truncate max-w-[56px] sm:max-w-[64px]">
                   {match.otherUser.fullName.split(' ')[0]}
                 </span>
               </button>
@@ -69,21 +69,21 @@ export const ConversationList: React.FC = () => {
       )}
 
       {/* Conversations Stream */}
-      <div className="flex-1 overflow-y-auto divide-y divide-gray-50">
+      <div className="flex-1 overflow-y-auto divide-y divide-gray-50 no-scrollbar">
         {filteredConversations.length === 0 ? (
-          <div className="p-8 text-center my-auto">
-            <div className="w-16 h-16 rounded-full bg-rose-light text-rose-primary mx-auto mb-3 flex items-center justify-center">
-              <MessageSquare className="w-8 h-8" />
+          <div className="p-6 sm:p-8 text-center my-auto">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-rose-light text-rose-primary mx-auto mb-3 flex items-center justify-center">
+              <MessageSquare className="w-7 h-7 sm:w-8 sm:h-8" />
             </div>
             <h4 className="text-sm font-bold text-slate-midnight mb-1">
               No conversations yet
             </h4>
-            <p className="text-xs text-gray-500 max-w-xs mx-auto mb-4">
+            <p className="text-xs text-gray-500 max-w-xs mx-auto mb-4 leading-relaxed">
               When you match with someone, they will appear here so you can start chatting and plan your first date!
             </p>
             <button
               onClick={() => setActiveTab('discover')}
-              className="text-xs font-bold text-rose-primary hover:underline"
+              className="text-xs font-bold text-rose-primary hover:underline cursor-pointer"
             >
               Go to Discover →
             </button>
@@ -93,23 +93,23 @@ export const ConversationList: React.FC = () => {
             <div
               key={conv.id}
               onClick={() => openChat(conv.id)}
-              className="p-4 flex items-center gap-3 hover:bg-gray-50/80 cursor-pointer transition-colors"
+              className="p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3 hover:bg-gray-50/80 cursor-pointer transition-colors"
             >
               <div className="relative shrink-0">
                 <img
                   src={conv.otherUser.avatarUrl}
                   alt={conv.otherUser.fullName}
-                  className="w-14 h-14 rounded-full object-cover border border-gray-100 shadow-xs"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-gray-100 shadow-xs"
                 />
-                <span className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
+                <span className="absolute bottom-0 right-0 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
               </div>
 
               <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-1">
-                  <h4 className="text-sm font-bold text-slate-midnight truncate">
+                <div className="flex items-center justify-between mb-0.5 sm:mb-1">
+                  <h4 className="text-xs sm:text-sm font-bold text-slate-midnight truncate">
                     {conv.otherUser.fullName}
                   </h4>
-                  <span className="text-[10px] text-gray-400 font-medium">
+                  <span className="text-[10px] text-gray-400 font-medium shrink-0 ml-2">
                     {conv.lastMessageAt ? formatTime(conv.lastMessageAt) : 'New'}
                   </span>
                 </div>

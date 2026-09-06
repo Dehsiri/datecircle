@@ -56,27 +56,27 @@ export const ReportModal: React.FC<ReportModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-xs">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          className="bg-white rounded-3xl p-5 sm:p-6 w-full max-w-sm shadow-2xl relative border border-gray-100 text-left"
+          className="bg-white rounded-3xl p-4 sm:p-6 w-full max-w-sm shadow-2xl relative border border-gray-100 text-left max-h-[90dvh] overflow-y-auto no-scrollbar"
         >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors"
+            className="absolute top-4 right-4 p-1.5 rounded-full hover:bg-gray-100 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
 
           {isSubmitted ? (
-            <div className="py-8 text-center flex flex-col items-center">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
-                <CheckCircle2 className="w-8 h-8" />
+            <div className="py-6 sm:py-8 text-center flex flex-col items-center">
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                <CheckCircle2 className="w-7 h-7 sm:w-8 sm:h-8" />
               </div>
-              <h3 className="text-lg font-bold text-[#1A1D28]">
+              <h3 className="text-base sm:text-lg font-bold text-[#1A1D28]">
                 Report Submitted
               </h3>
               <p className="text-xs text-gray-500 max-w-xs mt-1.5 leading-relaxed">
@@ -84,26 +84,26 @@ export const ReportModal: React.FC<ReportModalProps> = ({
               </p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-rose-50 text-[#EA4358] flex items-center justify-center shrink-0">
-                  <ShieldAlert className="w-5 h-5" />
+            <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
+              <div className="flex items-center gap-2 sm:gap-2.5">
+                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-rose-50 text-[#EA4358] flex items-center justify-center shrink-0">
+                  <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
-                <div>
-                  <h3 className="text-base font-extrabold text-[#1A1D28]">
+                <div className="min-w-0">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#1A1D28] truncate">
                     Report {targetName.split(' ')[0]}
                   </h3>
-                  <p className="text-[11px] text-gray-400 font-medium">
+                  <p className="text-[10px] sm:text-[11px] text-gray-400 font-medium">
                     Select a reason for reporting this conversation
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 pt-1 max-h-[220px] overflow-y-auto pr-1 no-scrollbar">
+              <div className="space-y-1.5 sm:space-y-2 pt-1 max-h-[200px] sm:max-h-[220px] overflow-y-auto pr-1 no-scrollbar">
                 {reportReasons.map((reason) => (
                   <label
                     key={reason}
-                    className={`flex items-center gap-3 p-3 rounded-xl border text-xs font-medium cursor-pointer transition-all ${
+                    className={`flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-xl border text-xs font-medium cursor-pointer transition-all ${
                       selectedReason === reason
                         ? 'border-[#EA4358] bg-[#FFF0F2] text-[#EA4358]'
                         : 'border-gray-200 bg-[#FBFBFC] text-gray-700 hover:bg-gray-100/70'
@@ -115,23 +115,23 @@ export const ReportModal: React.FC<ReportModalProps> = ({
                       value={reason}
                       checked={selectedReason === reason}
                       onChange={() => setSelectedReason(reason)}
-                      className="accent-[#EA4358] w-4 h-4"
+                      className="accent-[#EA4358] w-4 h-4 shrink-0"
                     />
-                    <span>{reason}</span>
+                    <span className="leading-tight">{reason}</span>
                   </label>
                 ))}
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-gray-500 block mb-1">
+                <label className="text-[10px] sm:text-[11px] font-bold text-gray-500 block mb-1">
                   Additional details (optional)
                 </label>
                 <textarea
                   value={details}
                   onChange={(e) => setDetails(e.target.value)}
-                  placeholder="Provide any additional context to help our safety team..."
+                  placeholder="Provide any additional context..."
                   rows={2}
-                  className="w-full text-xs bg-gray-50 border border-gray-200 rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#EA4358]/20 focus:border-[#EA4358] text-[#1A1D28] placeholder:text-gray-400"
+                  className="w-full text-xs bg-gray-50 border border-gray-200 rounded-xl p-2.5 outline-none focus:ring-2 focus:ring-[#EA4358]/20 focus:border-[#EA4358] text-[#1A1D28] placeholder:text-gray-400 font-medium"
                 />
               </div>
 
@@ -139,13 +139,13 @@ export const ReportModal: React.FC<ReportModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex-1 py-3 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-100 transition-colors"
+                  className="flex-1 py-2.5 sm:py-3 rounded-xl border border-gray-200 text-xs font-bold text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-3 rounded-xl bg-[#EA4358] hover:bg-[#D42A42] text-white text-xs font-bold transition-all shadow-xs active:scale-98"
+                  className="flex-1 py-2.5 sm:py-3 rounded-xl bg-[#EA4358] hover:bg-[#D42A42] text-white text-xs font-bold transition-all shadow-xs active:scale-98 cursor-pointer"
                 >
                   Submit Report
                 </button>

@@ -32,6 +32,19 @@
   .text-script {
     font-family: 'Playfair Display', Georgia, serif;
   }
+
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .touch-target {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* Smooth Touch Scrolling */
@@ -53,4 +66,10 @@
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+
+/* Prevent horizontal body overflow at root */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
 }

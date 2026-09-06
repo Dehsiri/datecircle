@@ -45,36 +45,36 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-white w-full max-w-sm rounded-4xl p-6 shadow-modal relative overflow-hidden max-h-[90vh] flex flex-col text-left"
+          className="bg-white w-full max-w-sm rounded-3xl sm:rounded-4xl p-4 sm:p-6 shadow-modal relative overflow-hidden max-h-[90dvh] flex flex-col text-left"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-            <h3 className="text-lg font-bold text-slate-midnight">Edit Profile</h3>
+          <div className="flex items-center justify-between pb-3 border-b border-gray-100 shrink-0">
+            <h3 className="text-base sm:text-lg font-bold text-slate-midnight">Edit Profile</h3>
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
+              className="p-1.5 sm:p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Form Fields */}
-          <form onSubmit={handleSave} className="overflow-y-auto flex-1 py-4 space-y-4 no-scrollbar">
+          <form onSubmit={handleSave} className="overflow-y-auto flex-1 py-3 sm:py-4 space-y-3.5 sm:space-y-4 no-scrollbar">
             {/* Avatar URL Input */}
             <div>
-              <label className="block text-xs font-semibold text-gray-700 mb-2">
+              <label className="block text-xs font-semibold text-gray-700 mb-1.5">
                 Profile Photo
               </label>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
                 <img
                   src={avatarUrl}
                   alt="Preview"
-                  className="w-14 h-14 rounded-full object-cover border-2 border-rose-light"
+                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-rose-light shrink-0"
                 />
                 <Input
                   placeholder="https://... avatar URL"
@@ -92,7 +92,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               required
             />
 
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
               <Input
                 label="Age"
                 type="number"
@@ -125,7 +125,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
                 rows={3}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="w-full bg-white border border-gray-200 text-slate-midnight text-xs rounded-xl p-3 outline-none focus:ring-2 focus:ring-rose-primary/20 focus:border-rose-primary"
+                className="w-full bg-white border border-gray-200 text-slate-midnight text-xs rounded-xl p-2.5 sm:p-3 outline-none focus:ring-2 focus:ring-rose-primary/20 focus:border-rose-primary leading-relaxed placeholder:text-gray-400 font-medium"
                 placeholder="Tell potential matches about your passions and what kind of dates you love..."
               />
             </div>
@@ -134,7 +134,7 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
               type="submit"
               fullWidth
               size="lg"
-              className="bg-rose-primary text-white rounded-2xl py-3.5 font-semibold text-xs gap-2 mt-4"
+              className="bg-rose-primary text-white rounded-2xl py-3.5 font-semibold text-xs gap-2 mt-4 cursor-pointer"
             >
               {isSaved ? (
                 <>

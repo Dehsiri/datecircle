@@ -22,11 +22,11 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-[#F8F9FA] overflow-y-auto px-4 py-6 text-left relative">
+    <div className="flex flex-col h-full bg-[#F8F9FA] overflow-y-auto px-3 sm:px-4 py-4 sm:py-6 text-left relative no-scrollbar">
       {/* Header */}
-      <div className="flex items-center justify-between mb-6 px-1">
+      <div className="flex items-center justify-between mb-4 sm:mb-6 px-1">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-midnight tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-extrabold text-slate-midnight tracking-tight">
             Dates
           </h1>
           <p className="text-xs text-gray-500 font-medium">
@@ -44,7 +44,7 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
               }
             }}
             size="sm"
-            className="bg-rose-primary hover:bg-rose-dark text-white rounded-xl text-xs gap-1.5 shadow-sm py-2 px-3"
+            className="bg-rose-primary hover:bg-rose-dark text-white rounded-xl text-xs gap-1.5 shadow-sm py-2 px-3 cursor-pointer shrink-0"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Plan Date</span>
@@ -53,11 +53,11 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
       </div>
 
       {dateInvites.length === 0 ? (
-        <div className="flex-1 flex flex-col items-center justify-center text-center p-6 my-auto">
+        <div className="flex-1 flex flex-col items-center justify-center text-center p-5 sm:p-6 my-auto">
           <div className="w-16 h-16 rounded-full bg-rose-light flex items-center justify-center text-rose-primary mb-3 shadow-sm">
             <Calendar className="w-8 h-8" />
           </div>
-          <h3 className="text-lg font-bold text-slate-midnight mb-1">
+          <h3 className="text-base sm:text-lg font-bold text-slate-midnight mb-1">
             No Dates Planned Yet
           </h3>
           <p className="text-xs text-gray-500 max-w-xs leading-relaxed mb-5">
@@ -75,7 +75,7 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
                   <button
                     key={m.id}
                     onClick={() => handlePlanWithMatch(m)}
-                    className="w-full flex items-center justify-between p-2 rounded-2xl hover:bg-rose-light/40 border border-gray-100 transition-all text-left group"
+                    className="w-full flex items-center justify-between p-2 rounded-2xl hover:bg-rose-light/40 border border-gray-100 transition-all text-left group cursor-pointer"
                   >
                     <div className="flex items-center gap-2.5">
                       <img
@@ -104,7 +104,7 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
             <Button
               onClick={() => setActiveTab('discover')}
               size="md"
-              className="bg-rose-primary hover:bg-rose-dark text-white rounded-xl text-xs gap-1.5 shadow-sm py-2.5 px-4"
+              className="bg-rose-primary hover:bg-rose-dark text-white rounded-xl text-xs gap-1.5 shadow-sm py-2.5 px-4 cursor-pointer"
             >
               <Heart className="w-3.5 h-3.5 fill-white" />
               <span>Discover Matches</span>
@@ -112,11 +112,11 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
           )}
         </div>
       ) : (
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {/* Confirmed Dates Section */}
           {confirmedDates.length > 0 && (
             <div>
-              <div className="flex items-center gap-2 mb-3 px-1">
+              <div className="flex items-center gap-2 mb-2.5 px-1">
                 <span className="text-xs font-extrabold text-slate-midnight tracking-wider uppercase">
                   Confirmed Dates ({confirmedDates.length})
                 </span>
@@ -136,7 +136,7 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
           {/* Pending Invites Section */}
           {pendingDates.length > 0 && (
             <div>
-              <div className="flex items-center gap-2 mb-3 px-1">
+              <div className="flex items-center gap-2 mb-2.5 px-1">
                 <span className="text-xs font-extrabold text-slate-midnight tracking-wider uppercase">
                   Pending Invites ({pendingDates.length})
                 </span>
@@ -160,42 +160,42 @@ export const DatesTab: React.FC<DatesTabProps> = () => {
       {/* Select Match Modal */}
       {isSelectMatchOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-sm rounded-4xl p-6 shadow-modal relative overflow-hidden flex flex-col text-left">
+          <div className="bg-white w-full max-w-sm rounded-3xl sm:rounded-4xl p-5 sm:p-6 shadow-modal relative overflow-hidden flex flex-col text-left">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-              <h3 className="text-base font-bold text-slate-midnight">
+              <h3 className="text-sm sm:text-base font-bold text-slate-midnight">
                 Select a Match to Plan a Date
               </h3>
               <button
                 onClick={() => setIsSelectMatchOpen(false)}
-                className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500"
+                className="p-1.5 rounded-full hover:bg-gray-100 text-gray-500 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="py-3 space-y-2.5 max-h-64 overflow-y-auto">
+            <div className="py-3 space-y-2 max-h-64 overflow-y-auto no-scrollbar">
               {matches.map((m) => (
                 <button
                   key={m.id}
                   onClick={() => handlePlanWithMatch(m)}
-                  className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-rose-light/50 border border-gray-100 transition-all text-left group"
+                  className="w-full flex items-center justify-between p-2.5 sm:p-3 rounded-2xl hover:bg-rose-light/50 border border-gray-100 transition-all text-left group cursor-pointer"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <img
                       src={m.otherUser.avatarUrl}
                       alt={m.otherUser.fullName}
-                      className="w-11 h-11 rounded-full object-cover border-2 border-white shadow-xs"
+                      className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-white shadow-xs shrink-0"
                     />
-                    <div>
-                      <h4 className="text-xs font-bold text-slate-midnight">
+                    <div className="min-w-0">
+                      <h4 className="text-xs font-bold text-slate-midnight truncate">
                         {m.otherUser.fullName}, {m.otherUser.age}
                       </h4>
-                      <p className="text-[10px] text-gray-400">
+                      <p className="text-[10px] text-gray-400 truncate">
                         {m.otherUser.occupation}
                       </p>
                     </div>
                   </div>
-                  <span className="text-xs font-bold text-rose-primary">
+                  <span className="text-xs font-bold text-rose-primary shrink-0">
                     Plan Date ›
                   </span>
                 </button>

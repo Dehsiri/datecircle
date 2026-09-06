@@ -14,7 +14,7 @@ export const BottomNav: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white/95 backdrop-blur-lg border-t border-gray-100 py-3 px-6 flex items-center justify-around sticky bottom-0 z-30 select-none">
+    <div className="bg-white/95 backdrop-blur-lg border-t border-gray-100 py-2 sm:py-3 px-2 sm:px-6 flex items-center justify-around sticky bottom-0 z-30 select-none safe-bottom shrink-0">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = activeTab === item.id;
@@ -22,12 +22,12 @@ export const BottomNav: React.FC = () => {
           <button
             key={item.id}
             onClick={() => setActiveTab(item.id)}
-            className="flex flex-col items-center justify-center relative p-2 transition-all active:scale-95 group focus:outline-none"
+            className="flex flex-col items-center justify-center relative p-2 min-w-[44px] min-h-[44px] transition-all active:scale-95 group focus:outline-none cursor-pointer"
             aria-label={item.label}
           >
             <div className="relative">
               <Icon
-                className={`w-6 h-6 transition-colors ${
+                className={`w-5 h-5 sm:w-6 sm:h-6 transition-colors ${
                   isActive
                     ? 'text-[#E53950] stroke-[2.5]'
                     : 'text-gray-400 group-hover:text-gray-600 stroke-[1.8]'
@@ -40,7 +40,7 @@ export const BottomNav: React.FC = () => {
 
             {/* Active Red Indicator Bar */}
             {isActive && (
-              <span className="absolute -top-3 w-8 h-0.5 bg-[#E53950] rounded-full" />
+              <span className="absolute -top-2 sm:-top-3 w-6 sm:w-8 h-0.5 bg-[#E53950] rounded-full" />
             )}
           </button>
         );

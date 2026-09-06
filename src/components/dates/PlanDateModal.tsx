@@ -80,36 +80,36 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
-          className="bg-white w-full max-w-sm rounded-4xl p-6 shadow-modal relative overflow-hidden flex flex-col max-h-[92vh]"
+          className="bg-white w-full max-w-sm rounded-3xl sm:rounded-4xl p-4 sm:p-6 shadow-modal relative overflow-hidden flex flex-col max-h-[90dvh]"
         >
           {/* Top Navigation Bar */}
-          <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+          <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-gray-100 shrink-0">
             <button
               onClick={onClose}
-              className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-800 hover:bg-gray-50 active:scale-95 transition-all cursor-pointer shadow-2xs"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-800 hover:bg-gray-50 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0"
               aria-label="Back"
             >
               <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
             </button>
 
-            <h2 className="text-xl font-extrabold text-[#1A1D28] tracking-tight">
+            <h2 className="text-lg sm:text-xl font-extrabold text-[#1A1D28] tracking-tight">
               Plan a Date
             </h2>
 
             <button
-              className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-[#EA4358] hover:bg-rose-50/50 active:scale-95 transition-all cursor-pointer shadow-2xs"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-[#EA4358] hover:bg-rose-50/50 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0"
               aria-label="Filter"
             >
               <SlidersHorizontal className="w-4 h-4 stroke-[2.2]" />
             </button>
           </div>
 
-          <div className="overflow-y-auto flex-1 py-3 space-y-4 text-left no-scrollbar">
+          <div className="overflow-y-auto flex-1 py-3 space-y-3.5 sm:space-y-4 text-left no-scrollbar">
             {/* Partner Header Banner */}
             <div className="bg-[#FDF2F4] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-2xs">
               <img

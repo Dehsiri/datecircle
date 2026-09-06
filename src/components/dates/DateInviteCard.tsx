@@ -30,18 +30,18 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
   };
 
   return (
-    <div className="bg-white border-2 border-rose-primary/20 rounded-3xl p-4 shadow-sm my-3 max-w-sm mx-auto text-left">
+    <div className="bg-white border-2 border-rose-primary/20 rounded-2xl sm:rounded-3xl p-3.5 sm:p-4 shadow-sm my-2 sm:my-3 max-w-sm mx-auto text-left w-full">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-rose-light flex items-center justify-center">
+      <div className="flex items-center justify-between pb-2.5 sm:pb-3 border-b border-gray-100 gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-8 h-8 rounded-full bg-rose-light flex items-center justify-center shrink-0">
             {getIcon()}
           </div>
-          <div>
-            <h4 className="text-xs font-bold text-slate-midnight">
+          <div className="min-w-0">
+            <h4 className="text-xs font-bold text-slate-midnight truncate">
               {invite.vibe} Date Invitation
             </h4>
-            <p className="text-[10px] text-gray-500">
+            <p className="text-[10px] text-gray-500 truncate">
               {isSender ? `Sent to ${invite.partnerName}` : `From ${invite.partnerName}`}
             </p>
           </div>
@@ -49,7 +49,7 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
 
         {/* Status Badge */}
         <span
-          className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider ${
+          className={`text-[9px] sm:text-[10px] font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full uppercase tracking-wider shrink-0 ${
             invite.status === 'accepted'
               ? 'bg-emerald-50 text-emerald-600 border border-emerald-200'
               : invite.status === 'declined'
@@ -62,16 +62,16 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
       </div>
 
       {/* Date & Time Grid */}
-      <div className="grid grid-cols-2 gap-2 my-3">
-        <div className="bg-gray-50 rounded-xl p-2.5 flex items-center gap-2">
-          <Calendar className="w-3.5 h-3.5 text-gray-400" />
-          <span className="text-xs font-bold text-slate-midnight">
+      <div className="grid grid-cols-2 gap-2 my-2.5 sm:my-3">
+        <div className="bg-gray-50 rounded-xl p-2 sm:p-2.5 flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <Calendar className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+          <span className="text-[11px] sm:text-xs font-bold text-slate-midnight truncate">
             {invite.dateFormatted}
           </span>
         </div>
-        <div className="bg-gray-50 rounded-xl p-2.5 flex items-center gap-2">
-          <Clock className="w-3.5 h-3.5 text-gray-400" />
-          <span className="text-xs font-bold text-slate-midnight">
+        <div className="bg-gray-50 rounded-xl p-2 sm:p-2.5 flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <Clock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+          <span className="text-[11px] sm:text-xs font-bold text-slate-midnight truncate">
             {invite.timeFormatted}
           </span>
         </div>
@@ -79,7 +79,7 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
 
       {/* Note if available */}
       {invite.note && (
-        <p className="text-xs text-gray-600 italic bg-rose-50/50 p-2.5 rounded-xl border border-rose-100/50 mb-3">
+        <p className="text-[11px] sm:text-xs text-gray-600 italic bg-rose-50/50 p-2 sm:p-2.5 rounded-xl border border-rose-100/50 mb-2.5 sm:mb-3 leading-relaxed">
           "{invite.note}"
         </p>
       )}
@@ -90,7 +90,7 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
           <Button
             onClick={onAccept}
             size="sm"
-            className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs py-2 gap-1"
+            className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs py-2 gap-1 cursor-pointer"
           >
             <Check className="w-3.5 h-3.5" />
             <span>Accept Date</span>
@@ -99,7 +99,7 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
             onClick={onDecline}
             variant="outline"
             size="sm"
-            className="flex-1 text-gray-600 hover:bg-gray-50 rounded-xl text-xs py-2 gap-1"
+            className="flex-1 text-gray-600 hover:bg-gray-50 rounded-xl text-xs py-2 gap-1 cursor-pointer"
           >
             <X className="w-3.5 h-3.5" />
             <span>Decline</span>
@@ -110,7 +110,7 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
       {/* Confirmation & Calendar Sync */}
       {invite.status === 'accepted' && (
         <div className="space-y-2 pt-1">
-          <div className="bg-emerald-50 text-emerald-800 text-[11px] font-semibold p-2.5 rounded-xl text-center flex items-center justify-center gap-1.5 border border-emerald-100">
+          <div className="bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-semibold p-2 sm:p-2.5 rounded-xl text-center flex items-center justify-center gap-1.5 border border-emerald-100">
             <span>🎉 Date confirmed! Looking forward to it.</span>
           </div>
 
@@ -122,9 +122,9 @@ export const DateInviteCard: React.FC<DateInviteCardProps> = ({
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-slate-midnight text-xs font-bold border border-gray-200 transition-colors"
+            className="w-full flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-gray-50 hover:bg-gray-100 text-slate-midnight text-[11px] sm:text-xs font-bold border border-gray-200 transition-colors"
           >
-            <Calendar className="w-3.5 h-3.5 text-rose-primary" />
+            <Calendar className="w-3.5 h-3.5 text-rose-primary shrink-0" />
             <span>Add to Google Calendar</span>
           </a>
         </div>

@@ -128,9 +128,9 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
 
   return (
     <div className="h-full min-h-full bg-white flex flex-col justify-between relative overflow-hidden select-none">
-      {/* 1. iOS Status Bar (4:20 Time, Battery, Wifi, Signal) */}
-      <div className="pt-2 sm:pt-3 px-7 flex items-center justify-between text-black font-semibold text-xs shrink-0 select-none">
-        <span className="tracking-tight font-bold text-sm">4:20</span>
+      {/* 1. iOS Status Bar */}
+      <div className="pt-2 sm:pt-3 px-5 sm:px-7 flex items-center justify-between text-black font-semibold text-xs shrink-0 select-none safe-top">
+        <span className="tracking-tight font-bold text-xs sm:text-sm">4:20</span>
         <div className="flex items-center gap-1.5 text-black">
           {/* Signal bars */}
           <div className="flex items-end gap-[1.5px] h-3">
@@ -151,25 +151,25 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
       </div>
 
       {/* 2. Top Header Navigation Bar */}
-      <div className="px-6 pt-3 pb-2 flex items-center justify-between shrink-0">
-        {/* Back Button (< in rounded square box) */}
+      <div className="px-4 sm:px-6 pt-2.5 sm:pt-3 pb-2 flex items-center justify-between shrink-0">
+        {/* Back Button */}
         <button
           onClick={onBack}
-          className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-800 hover:bg-gray-50 active:scale-95 transition-all cursor-pointer shadow-2xs"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-gray-800 hover:bg-gray-50 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0"
           aria-label="Back"
         >
           <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
         </button>
 
         {/* Title */}
-        <h1 className="text-xl font-extrabold text-[#1A1D28] tracking-tight">
+        <h1 className="text-lg sm:text-xl font-extrabold text-[#1A1D28] tracking-tight">
           Plan a Date
         </h1>
 
         {/* Right Sliders / Filter Action Button */}
         <button
           onClick={() => setIsFilterModalOpen(true)}
-          className="w-10 h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-[#EA4358] hover:bg-rose-50/50 active:scale-95 transition-all cursor-pointer shadow-2xs"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-[#EA4358] hover:bg-rose-50/50 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0"
           aria-label="Filter"
         >
           <SlidersHorizontal className="w-4 h-4 stroke-[2.2]" />
@@ -177,7 +177,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
       </div>
 
       {/* 3. Main Scrollable Screen Content */}
-      <div className="flex-1 overflow-y-auto px-6 py-2 space-y-4 text-left no-scrollbar">
+      <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-2 space-y-3.5 sm:space-y-4 text-left no-scrollbar">
         {/* Match Partner Header Banner (Pink soft pill) */}
         <div className="bg-[#FDF2F4] rounded-2xl sm:rounded-3xl p-3.5 flex items-center gap-3.5 shadow-2xs">
           <img
@@ -318,7 +318,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
       </div>
 
       {/* 4. Bottom Tab Bar Navigation matching the mockup */}
-      <div className="border-t border-gray-100 bg-white/95 backdrop-blur-md px-6 pt-2 pb-1 flex items-center justify-around shrink-0">
+      <div className="border-t border-gray-100 bg-white/95 backdrop-blur-md px-4 sm:px-6 pt-2 pb-1 flex items-center justify-around shrink-0">
         {/* Discover Cards */}
         <button
           onClick={() => onNavigateTab && onNavigateTab('discover')}
@@ -361,8 +361,8 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
       </div>
 
       {/* 5. iOS Home Indicator Bar */}
-      <div className="pb-2 pt-1 flex justify-center shrink-0">
-        <div className="w-32 h-1 bg-black/80 rounded-full"></div>
+      <div className="pb-2 pt-1 flex justify-center shrink-0 safe-bottom">
+        <div className="w-28 sm:w-32 h-1 bg-black/80 rounded-full"></div>
       </div>
 
       {/* Date Picker Modal */}
@@ -373,7 +373,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 30 }}
-              className="w-full max-w-xs bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4"
+              className="w-full max-w-[300px] sm:max-w-xs bg-white rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 sm:space-y-4 mx-auto"
             >
               <div className="flex items-center justify-between border-b border-gray-100 pb-2">
                 <h3 className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
@@ -396,7 +396,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                       setDateFormatted(opt);
                       setIsDatePickerOpen(false);
                     }}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold text-center border transition-all cursor-pointer ${
+                    className={`py-2 px-2.5 rounded-xl text-xs font-bold text-center border transition-all cursor-pointer ${
                       dateFormatted === opt
                         ? 'border-[#6366F1] bg-[#6366F1]/10 text-[#6366F1]'
                         : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100'
@@ -407,7 +407,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <input
                   type="text"
                   value={dateFormatted}
@@ -429,7 +429,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 30 }}
-              className="w-full max-w-xs bg-white rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl space-y-4"
+              className="w-full max-w-[300px] sm:max-w-xs bg-white rounded-t-3xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl space-y-3 sm:space-y-4 mx-auto"
             >
               <div className="flex items-center justify-between border-b border-gray-100 pb-2">
                 <h3 className="font-bold text-sm text-gray-900 flex items-center gap-1.5">
@@ -444,7 +444,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                 </button>
               </div>
 
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                 {timeOptions.map((opt) => (
                   <button
                     key={opt}
@@ -452,7 +452,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                       setTimeFormatted(opt);
                       setIsTimePickerOpen(false);
                     }}
-                    className={`py-2 px-2 rounded-xl text-xs font-bold text-center border transition-all cursor-pointer ${
+                    className={`py-2 px-1.5 sm:px-2 rounded-xl text-[11px] sm:text-xs font-bold text-center border transition-all cursor-pointer ${
                       timeFormatted === opt
                         ? 'border-[#6366F1] bg-[#6366F1]/10 text-[#6366F1]'
                         : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100'
@@ -463,7 +463,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                 ))}
               </div>
 
-              <div className="pt-2">
+              <div className="pt-1">
                 <input
                   type="text"
                   value={timeFormatted}

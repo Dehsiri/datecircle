@@ -50,17 +50,17 @@ export const EmailAuthScreen: React.FC<EmailAuthScreenProps> = ({
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
       transition={{ duration: 0.3 }}
-      className="h-full min-h-[92vh] sm:min-h-0 bg-white flex flex-col justify-between p-6 sm:p-8 max-w-md mx-auto select-none"
+      className="h-full min-h-[100dvh] sm:min-h-0 bg-white flex flex-col justify-between p-4 sm:p-6 md:p-8 max-w-md mx-auto select-none overflow-y-auto safe-top safe-bottom"
     >
       <div>
         {/* Top Back Button */}
-        <div className="pt-2 pb-4">
+        <div className="pt-1 sm:pt-2 pb-3 sm:pb-4">
           <button
             onClick={onBack}
-            className="w-12 h-12 rounded-2xl border border-gray-200 bg-white hover:bg-gray-50 active:scale-95 flex items-center justify-center text-[#E94057] transition-all shadow-xs cursor-pointer"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-gray-200 bg-white hover:bg-gray-50 active:scale-95 flex items-center justify-center text-[#E94057] transition-all shadow-xs cursor-pointer touch-target"
             aria-label="Go back"
           >
-            <ChevronLeft className="w-6 h-6 stroke-[2.5]" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
           </button>
         </div>
 

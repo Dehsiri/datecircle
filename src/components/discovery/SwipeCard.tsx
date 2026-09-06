@@ -46,7 +46,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       drag="x"
       dragConstraints={{ left: 0, right: 0 }}
       onDragEnd={handleDragEnd}
-      className="absolute inset-0 cursor-grab active:cursor-grabbing select-none rounded-4xl overflow-hidden shadow-card bg-slate-midnight touch-none"
+      className="absolute inset-0 cursor-grab active:cursor-grabbing select-none rounded-3xl sm:rounded-4xl overflow-hidden shadow-card bg-slate-midnight touch-none"
     >
       {/* Background Profile Photo */}
       <img
@@ -58,14 +58,14 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       {/* Swipe Feedback Stamp Overlays */}
       <motion.div
         style={{ opacity: opacityLike }}
-        className="absolute top-8 left-8 border-4 border-emerald-500 text-emerald-500 font-extrabold text-2xl px-4 py-1.5 rounded-2xl transform -rotate-12 pointer-events-none tracking-wider bg-black/20 backdrop-blur-xs"
+        className="absolute top-4 sm:top-8 left-4 sm:left-8 border-3 sm:border-4 border-emerald-500 text-emerald-500 font-extrabold text-lg sm:text-2xl px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl transform -rotate-12 pointer-events-none tracking-wider bg-black/20 backdrop-blur-xs z-30"
       >
         LIKE ❤️
       </motion.div>
 
       <motion.div
         style={{ opacity: opacityPass }}
-        className="absolute top-8 right-8 border-4 border-rose-primary text-rose-primary font-extrabold text-2xl px-4 py-1.5 rounded-2xl transform rotate-12 pointer-events-none tracking-wider bg-black/20 backdrop-blur-xs"
+        className="absolute top-4 sm:top-8 right-4 sm:right-8 border-3 sm:border-4 border-rose-primary text-rose-primary font-extrabold text-lg sm:text-2xl px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl sm:rounded-2xl transform rotate-12 pointer-events-none tracking-wider bg-black/20 backdrop-blur-xs z-30"
       >
         PASS ✕
       </motion.div>
@@ -101,30 +101,30 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       </div>
 
       {/* Bottom Gradient Scrim & Profile Info */}
-      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-32 pb-8 px-6 text-white z-20 pointer-events-auto">
-        <div className="flex items-end justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/60 to-transparent pt-20 sm:pt-32 pb-4 sm:pb-7 px-4 sm:px-6 text-white z-20 pointer-events-auto">
+        <div className="flex items-end justify-between gap-2">
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white truncate">
                 {profile.fullName}, {profile.age}
               </h2>
               {profile.isVerified && (
-                <BadgeCheck className="w-6 h-6 text-rose-primary fill-rose-primary text-white" />
+                <BadgeCheck className="w-5 h-5 sm:w-6 sm:h-6 text-rose-primary fill-rose-primary text-white shrink-0" />
               )}
             </div>
 
             {/* Career & Location */}
-            <div className="mt-2 flex flex-col gap-1 text-xs sm:text-sm text-gray-200 font-medium">
+            <div className="mt-1 sm:mt-2 flex flex-col gap-0.5 sm:gap-1 text-xs sm:text-sm text-gray-200 font-medium">
               {profile.occupation && (
-                <div className="flex items-center gap-1.5">
-                  <Briefcase className="w-3.5 h-3.5 text-rose-light" />
-                  <span>{profile.occupation}</span>
+                <div className="flex items-center gap-1.5 truncate">
+                  <Briefcase className="w-3.5 h-3.5 text-rose-light shrink-0" />
+                  <span className="truncate">{profile.occupation}</span>
                 </div>
               )}
               {profile.location && (
-                <div className="flex items-center gap-1.5 text-gray-300">
-                  <MapPin className="w-3.5 h-3.5 text-rose-light" />
-                  <span>{profile.location}</span>
+                <div className="flex items-center gap-1.5 text-gray-300 truncate">
+                  <MapPin className="w-3.5 h-3.5 text-rose-light shrink-0" />
+                  <span className="truncate">{profile.location}</span>
                 </div>
               )}
             </div>
@@ -136,20 +136,20 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
               e.stopPropagation();
               onOpenDetails(profile);
             }}
-            className="p-3 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition-all transform hover:scale-105 active:scale-95 shadow-md"
+            className="p-2.5 sm:p-3 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md text-white transition-all transform hover:scale-105 active:scale-95 shadow-md shrink-0 cursor-pointer"
             aria-label="View profile details"
           >
-            <Info className="w-5 h-5" />
+            <Info className="w-4 h-4 sm:w-5 sm:h-5" />
           </button>
         </div>
 
         {/* Interest & Intent Tags */}
         {profile.tags && profile.tags.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-2.5 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2">
             {profile.tags.slice(0, 3).map((tag, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/10 text-[11px] font-medium text-white/90"
+                className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/10 text-[10px] sm:text-[11px] font-medium text-white/90"
               >
                 {tag}
               </span>

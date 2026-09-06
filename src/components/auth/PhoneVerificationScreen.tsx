@@ -120,27 +120,27 @@ export const PhoneVerificationScreen: React.FC<PhoneVerificationScreenProps> = (
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0, x: -20 }}
       transition={{ duration: 0.3 }}
-      className="h-full min-h-[92vh] sm:min-h-0 bg-white flex flex-col justify-between p-6 sm:p-8 max-w-md mx-auto relative select-none"
+      className="h-full min-h-[100dvh] sm:min-h-0 bg-white flex flex-col justify-between p-4 sm:p-6 md:p-8 max-w-md mx-auto relative select-none overflow-y-auto safe-top safe-bottom"
     >
       {/* Top Header & Back Button */}
       <div>
-        <div className="pt-2 pb-3">
+        <div className="pt-1 sm:pt-2 pb-2 sm:pb-3">
           <button
             onClick={onBack}
-            className="w-12 h-12 rounded-2xl border border-gray-200 bg-white hover:bg-gray-50 active:scale-95 flex items-center justify-center text-[#E94057] transition-all shadow-xs cursor-pointer"
+            className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-gray-200 bg-white hover:bg-gray-50 active:scale-95 flex items-center justify-center text-[#E94057] transition-all shadow-xs cursor-pointer touch-target"
             aria-label="Go back"
           >
-            <ChevronLeft className="w-6 h-6 stroke-[2.5]" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]" />
           </button>
         </div>
 
         {/* Big Bold Countdown Header */}
-        <div className="text-center space-y-3 mt-3 mb-6">
+        <div className="text-center space-y-2 sm:space-y-3 mt-1 sm:mt-3 mb-4 sm:mb-6">
           <motion.h1
             key={timeLeft}
             initial={{ scale: 0.98 }}
             animate={{ scale: 1 }}
-            className="text-4xl sm:text-[42px] font-extrabold text-[#1A1D28] tracking-tight font-sans"
+            className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#1A1D28] tracking-tight font-sans"
           >
             {formatTimer(timeLeft)}
           </motion.h1>
@@ -150,22 +150,17 @@ export const PhoneVerificationScreen: React.FC<PhoneVerificationScreenProps> = (
         </div>
 
         {/* 4-Digit Input Boxes Display */}
-        <div className="flex justify-center items-center gap-3.5 my-6">
+        <div className="flex justify-center items-center gap-2 sm:gap-3.5 my-4 sm:my-6">
           {digits.map((digit, idx) => {
             const isFilled = digit !== '';
             const isActive = idx === (activeIndex === -1 ? 3 : activeIndex);
             
-            // Box 1 & 2: Filled Coral `#E94057` with white text
-            // Box 3: Active box with coral border and soft coral text
-            // Box 4: Inactive box with gray background and faint text
             return (
               <motion.div
                 key={idx}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  // Allow tapping to select/edit
-                }}
-                className={`w-14 h-16 sm:w-16 sm:h-18 rounded-2xl flex items-center justify-center text-2xl sm:text-3xl font-bold transition-all duration-200 cursor-pointer shadow-xs ${
+                onClick={() => {}}
+                className={`w-12 h-14 sm:w-16 sm:h-18 rounded-xl sm:rounded-2xl flex items-center justify-center text-xl sm:text-3xl font-bold transition-all duration-200 cursor-pointer shadow-xs ${
                   isFilled
                     ? 'bg-[#E94057] text-white shadow-md shadow-rose-500/20'
                     : isActive
@@ -201,11 +196,11 @@ export const PhoneVerificationScreen: React.FC<PhoneVerificationScreenProps> = (
         )}
 
         {/* Continue Button */}
-        <div className="max-w-xs mx-auto mb-4">
+        <div className="max-w-xs mx-auto mb-3 sm:mb-4">
           <button
             onClick={handleContinue}
             disabled={isSuccess}
-            className="w-full bg-[#E94057] hover:bg-[#D8324A] active:scale-[0.99] text-white rounded-2xl py-4 font-semibold text-sm shadow-md shadow-rose-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80"
+            className="w-full bg-[#E94057] hover:bg-[#D8324A] active:scale-[0.99] text-white rounded-2xl py-3.5 sm:py-4 font-semibold text-sm shadow-md shadow-rose-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-80 touch-target"
           >
             {isSuccess ? (
               <>
@@ -220,27 +215,27 @@ export const PhoneVerificationScreen: React.FC<PhoneVerificationScreenProps> = (
       </div>
 
       {/* On-Screen Numeric Keypad (1-9, 0, Backspace) */}
-      <div className="w-full max-w-xs mx-auto pt-2 pb-2">
-        <div className="grid grid-cols-3 gap-y-3 sm:gap-y-4 gap-x-6 text-center">
+      <div className="w-full max-w-xs mx-auto pt-1 sm:pt-2 pb-2">
+        <div className="grid grid-cols-3 gap-y-2 sm:gap-y-4 gap-x-4 sm:gap-x-6 text-center">
           {['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((num) => (
             <button
               key={num}
               type="button"
               onClick={() => handleKeyPress(num)}
-              className="h-12 sm:h-14 rounded-2xl text-xl sm:text-2xl font-semibold text-gray-900 hover:bg-gray-100/80 active:bg-gray-200 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+              className="h-10 sm:h-14 rounded-xl sm:rounded-2xl text-lg sm:text-2xl font-semibold text-gray-900 hover:bg-gray-100/80 active:bg-gray-200 active:scale-95 transition-all flex items-center justify-center cursor-pointer touch-target"
             >
               {num}
             </button>
           ))}
 
           {/* Row 4: Empty / Spacer */}
-          <div className="h-12 sm:h-14"></div>
+          <div className="h-10 sm:h-14"></div>
 
           {/* Zero Button */}
           <button
             type="button"
             onClick={() => handleKeyPress('0')}
-            className="h-12 sm:h-14 rounded-2xl text-xl sm:text-2xl font-semibold text-gray-900 hover:bg-gray-100/80 active:bg-gray-200 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+            className="h-10 sm:h-14 rounded-xl sm:rounded-2xl text-lg sm:text-2xl font-semibold text-gray-900 hover:bg-gray-100/80 active:bg-gray-200 active:scale-95 transition-all flex items-center justify-center cursor-pointer touch-target"
           >
             0
           </button>
@@ -250,17 +245,17 @@ export const PhoneVerificationScreen: React.FC<PhoneVerificationScreenProps> = (
             type="button"
             onClick={() => handleKeyPress('backspace')}
             aria-label="Backspace"
-            className="h-12 sm:h-14 rounded-2xl text-gray-800 hover:bg-gray-100/80 active:bg-gray-200 active:scale-95 transition-all flex items-center justify-center cursor-pointer"
+            className="h-10 sm:h-14 rounded-xl sm:rounded-2xl text-gray-800 hover:bg-gray-100/80 active:bg-gray-200 active:scale-95 transition-all flex items-center justify-center cursor-pointer touch-target"
           >
             {/* Custom Outline Backspace Tag Icon Matching Mockup */}
-            <div className="w-7 h-5 border-[1.8px] border-gray-800 rounded-sm flex items-center justify-center relative pr-0.5">
-              <span className="text-xs font-bold leading-none">✕</span>
+            <div className="w-6 sm:w-7 h-4 sm:h-5 border-[1.8px] border-gray-800 rounded-sm flex items-center justify-center relative pr-0.5">
+              <span className="text-[10px] sm:text-xs font-bold leading-none">✕</span>
             </div>
           </button>
         </div>
 
         {/* Resend Link */}
-        <div className="text-center pt-5 pb-1">
+        <div className="text-center pt-3 sm:pt-5 pb-1">
           <button
             type="button"
             onClick={handleResend}

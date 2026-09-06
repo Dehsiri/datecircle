@@ -60,10 +60,10 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
   const slide = SLIDES[currentSlide];
 
   return (
-    <div className="h-full min-h-[92vh] sm:min-h-0 bg-white flex flex-col justify-between p-6 max-w-md mx-auto relative overflow-hidden select-none">
+    <div className="h-full min-h-screen min-h-[100dvh] sm:min-h-0 bg-white flex flex-col justify-between p-4 sm:p-6 max-w-md mx-auto relative overflow-hidden select-none safe-top safe-bottom">
       {/* Top Status Bar Placeholder */}
-      <div className="flex justify-between items-center text-xs font-semibold text-gray-800 pt-1 px-3">
-        <span className="font-semibold text-[13px]">9:41</span>
+      <div className="flex justify-between items-center text-xs font-semibold text-gray-800 pt-1 px-3 shrink-0">
+        <span className="font-semibold text-xs sm:text-[13px]">9:41</span>
         <div className="flex items-center gap-1.5">
           {/* Signal Bars */}
           <div className="flex items-end gap-0.5 h-3">
@@ -84,7 +84,7 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
       </div>
 
       {/* Main Visual Carousel with 3-card stack */}
-      <div className="relative my-auto py-4 flex flex-col items-center">
+      <div className="relative my-auto py-2 sm:py-4 flex flex-col items-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
@@ -92,60 +92,60 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.35, ease: 'easeInOut' }}
-            className="flex items-center justify-center gap-3 overflow-visible w-full px-2"
+            className="flex items-center justify-center gap-2 sm:gap-3 overflow-visible w-full px-1 sm:px-2"
           >
             {/* Left Preview Card */}
             <div
               onClick={() => setCurrentSlide((prev) => (prev > 0 ? prev - 1 : 2))}
-              className="w-16 h-56 rounded-2xl overflow-hidden cursor-pointer opacity-90 transform -translate-x-2 shrink-0 shadow-sm"
+              className="w-10 sm:w-16 h-36 sm:h-56 rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer opacity-85 transform -translate-x-1 sm:-translate-x-2 shrink-0 shadow-sm"
             >
               <img
                 src={slide.previewImages[0]}
                 alt="Previous"
-                className="w-full h-full object-cover rounded-2xl"
+                className="w-full h-full object-cover rounded-xl sm:rounded-2xl"
               />
             </div>
 
             {/* Center Main Card */}
-            <div className="w-52 sm:w-56 h-72 sm:h-80 rounded-3xl overflow-hidden shadow-lg border border-gray-100 shrink-0 z-10">
+            <div className="w-40 sm:w-56 h-56 sm:h-80 rounded-2xl sm:rounded-3xl overflow-hidden shadow-lg border border-gray-100 shrink-0 z-10">
               <img
                 src={slide.previewImages[1]}
                 alt={slide.title}
-                className="w-full h-full object-cover rounded-3xl"
+                className="w-full h-full object-cover rounded-2xl sm:rounded-3xl"
               />
             </div>
 
             {/* Right Preview Card */}
             <div
               onClick={() => setCurrentSlide((prev) => (prev < 2 ? prev + 1 : 0))}
-              className="w-16 h-56 rounded-2xl overflow-hidden cursor-pointer opacity-90 transform translate-x-2 shrink-0 shadow-sm"
+              className="w-10 sm:w-16 h-36 sm:h-56 rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer opacity-85 transform translate-x-1 sm:translate-x-2 shrink-0 shadow-sm"
             >
               <img
                 src={slide.previewImages[2]}
                 alt="Next"
-                className="w-full h-full object-cover rounded-2xl"
+                className="w-full h-full object-cover rounded-xl sm:rounded-2xl"
               />
             </div>
           </motion.div>
         </AnimatePresence>
 
         {/* Title & Description */}
-        <div className="text-center mt-7 px-4">
-          <h2 className="text-2xl font-bold text-[#E53950] tracking-tight">
+        <div className="text-center mt-4 sm:mt-7 px-3 sm:px-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#E53950] tracking-tight">
             {slide.title}
           </h2>
-          <p className="mt-2 text-xs sm:text-[13px] text-gray-500 max-w-[260px] mx-auto leading-relaxed">
+          <p className="mt-1.5 sm:mt-2 text-xs sm:text-[13px] text-gray-500 max-w-[260px] mx-auto leading-relaxed">
             {slide.desc}
           </p>
         </div>
 
         {/* Carousel Dots */}
-        <div className="flex justify-center items-center gap-1.5 mt-5">
+        <div className="flex justify-center items-center gap-1.5 mt-3.5 sm:mt-5">
           {SLIDES.map((s, idx) => (
             <button
               key={s.id}
               onClick={() => setCurrentSlide(idx)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+              className={`w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${
                 idx === currentSlide
                   ? 'bg-[#E53950] w-2.5 h-2.5'
                   : 'bg-gray-200 hover:bg-gray-300'
@@ -157,12 +157,12 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
       </div>
 
       {/* Bottom CTA Actions */}
-      <div className="space-y-4 pb-2">
+      <div className="space-y-3 sm:space-y-4 pb-2 shrink-0">
         <p className="text-center text-xs text-gray-700">
           Already have an account?{' '}
           <button
             onClick={onSignIn}
-            className="text-[#E53950] font-bold hover:underline"
+            className="text-[#E53950] font-bold hover:underline cursor-pointer"
           >
             Sign in
           </button>
@@ -172,7 +172,7 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
           onClick={onGetStarted}
           fullWidth
           size="lg"
-          className="bg-[#B82828] hover:bg-[#A32222] text-white rounded-2xl py-4 font-semibold text-sm shadow-md transition-all active:scale-[0.99]"
+          className="bg-[#B82828] hover:bg-[#A32222] text-white rounded-2xl py-3.5 sm:py-4 font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-[0.99] cursor-pointer"
         >
           Create an account
         </Button>

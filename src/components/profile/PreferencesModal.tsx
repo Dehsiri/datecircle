@@ -49,28 +49,28 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-white w-full max-w-sm rounded-4xl p-6 shadow-modal relative overflow-hidden max-h-[90vh] flex flex-col text-left"
+          className="bg-white w-full max-w-sm rounded-3xl sm:rounded-4xl p-4 sm:p-6 shadow-modal relative overflow-hidden max-h-[90dvh] flex flex-col text-left"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-            <h3 className="text-lg font-bold text-slate-midnight">
+          <div className="flex items-center justify-between pb-3 border-b border-gray-100 shrink-0">
+            <h3 className="text-base sm:text-lg font-bold text-slate-midnight">
               Dating Preferences
             </h3>
             <button
               onClick={onClose}
-              className="p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors"
+              className="p-1.5 sm:p-2 rounded-full hover:bg-gray-100 text-gray-500 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Form */}
-          <form onSubmit={handleSave} className="overflow-y-auto flex-1 py-4 space-y-5 no-scrollbar">
+          <form onSubmit={handleSave} className="overflow-y-auto flex-1 py-3 sm:py-4 space-y-4 sm:space-y-5 no-scrollbar">
             {/* Interested in */}
             <div>
               <label className="block text-xs font-bold text-slate-midnight mb-2">
@@ -82,7 +82,7 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
                     key={gender}
                     type="button"
                     onClick={() => setInterestedIn(gender)}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold capitalize border transition-all ${
+                    className={`py-2 px-2.5 sm:px-3 rounded-xl text-xs font-semibold capitalize border transition-all cursor-pointer ${
                       interestedIn === gender
                         ? 'bg-rose-primary text-white border-rose-primary shadow-xs'
                         : 'bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100'
@@ -135,7 +135,7 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
               <label className="block text-xs font-bold text-slate-midnight mb-2">
                 Relationship Intent
               </label>
-              <div className="space-y-2">
+              <div className="space-y-1.5 sm:space-y-2">
                 {(
                   [
                     'Intentional Dating',
@@ -148,7 +148,7 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
                     key={intent}
                     type="button"
                     onClick={() => setRelationshipIntent(intent)}
-                    className={`w-full flex items-center justify-between p-3 rounded-2xl border text-xs font-medium transition-all ${
+                    className={`w-full flex items-center justify-between p-2.5 sm:p-3 rounded-2xl border text-xs font-medium transition-all cursor-pointer ${
                       relationshipIntent === intent
                         ? 'border-rose-primary bg-rose-light text-rose-primary font-bold'
                         : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
@@ -167,7 +167,7 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
               type="submit"
               fullWidth
               size="lg"
-              className="bg-rose-primary text-white rounded-2xl py-3.5 font-semibold text-xs gap-2 mt-4"
+              className="bg-rose-primary text-white rounded-2xl py-3.5 font-semibold text-xs gap-2 mt-4 cursor-pointer"
             >
               {isSaved ? (
                 <>

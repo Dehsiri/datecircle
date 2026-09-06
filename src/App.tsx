@@ -233,12 +233,12 @@ const MainAppContent: React.FC = () => {
       <AppHeader onOpenPreferences={() => setIsPreferencesOpen(true)} />
 
       {/* Main Tab Content Area */}
-      <div className="flex-1 overflow-hidden relative flex flex-col">
+      <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
         {/* DISCOVER TAB */}
         {activeTab === 'discover' && (
-          <div className="flex-1 flex flex-col p-4 relative overflow-hidden justify-between">
+          <div className="flex-1 flex flex-col p-2.5 sm:p-4 relative overflow-hidden justify-between min-h-0">
             {/* Card Deck Area */}
-            <div className="relative flex-1 w-full max-h-[74vh] sm:max-h-[68vh] min-h-[420px]">
+            <div className="relative flex-1 w-full min-h-0 flex flex-col">
               {discoverProfiles.length > 0 ? (
                 discoverProfiles.slice(0, 2).reverse().map((profile) => (
                   <SwipeCard
@@ -250,17 +250,17 @@ const MainAppContent: React.FC = () => {
                 ))
               ) : (
                 /* Empty Discovery State */
-                <div className="h-full w-full rounded-4xl bg-white border border-gray-100 shadow-sm flex flex-col items-center justify-center p-8 text-center my-auto">
-                  <div className="w-20 h-20 rounded-full bg-rose-light text-rose-primary flex items-center justify-center mb-4 shadow-sm">
-                    <Heart className="w-10 h-10 fill-rose-primary" />
+                <div className="h-full w-full rounded-3xl sm:rounded-4xl bg-white border border-gray-100 shadow-sm flex flex-col items-center justify-center p-6 sm:p-8 text-center my-auto">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-light text-rose-primary flex items-center justify-center mb-3 sm:mb-4 shadow-sm">
+                    <Heart className="w-8 h-8 sm:w-10 sm:h-10 fill-rose-primary" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-midnight mb-1">
+                  <h3 className="text-lg sm:text-xl font-bold text-slate-midnight mb-1">
                     You've Seen Everyone!
                   </h3>
-                  <p className="text-xs text-gray-500 max-w-xs leading-relaxed mb-6">
+                  <p className="text-xs text-gray-500 max-w-xs leading-relaxed mb-5 sm:mb-6">
                     You've explored all compatible singles in your area. Reset demo profiles or update your dating preferences to discover more.
                   </p>
-                  <div className="flex gap-3">
+                  <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
                     <Button
                       onClick={resetAllData}
                       size="md"
