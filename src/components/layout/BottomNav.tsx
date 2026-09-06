@@ -14,7 +14,7 @@ export const BottomNav: React.FC = () => {
   ];
 
   return (
-    <div className="bg-white/95 backdrop-blur-lg border-t border-gray-100 py-2 sm:py-3 px-2 sm:px-6 flex items-center justify-around sticky bottom-0 z-30 select-none safe-bottom shrink-0">
+    <div className="md:hidden bg-white/95 backdrop-blur-lg border-t border-gray-100 py-2 sm:py-3 px-2 sm:px-6 flex items-center justify-around sticky bottom-0 z-30 select-none safe-bottom shrink-0">
       {navItems.map((item) => {
         const Icon = item.icon;
         const isActive = activeTab === item.id;

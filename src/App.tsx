@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DatingProvider, useDating } from './context/DatingContext';
 import { ResponsiveFrame, ScreenPreviewMode } from './components/layout/ResponsiveFrame';
@@ -19,16 +19,15 @@ import { DatesTab } from './components/dates/DatesTab';
 import { PlanDateScreen } from './components/dates/PlanDateScreen';
 import { FlaggedChatScreen } from './components/safety/FlaggedChatScreen';
 import { BlockedScreen } from './components/safety/BlockedScreen';
-import { ConversationList } from './components/messages/ConversationList';
-import { ChatThread } from './components/messages/ChatThread';
+import { MessagesTab } from './components/messages/MessagesTab';
 import { ProfileView } from './components/profile/ProfileView';
 import { PreferencesModal } from './components/profile/PreferencesModal';
 import { UserProfile } from './types';
-import { Heart, RefreshCw } from 'lucide-react';
+import { Heart, RefreshCw, Sparkles } from 'lucide-react';
 import { Button } from './components/ui/Button';
 
 const MainAppContent: React.FC = () => {
-  const { user, isAuthenticated, signIn, signUp } = useAuth();
+  const { user, isAuthenticated, signIn } = useAuth();
   const {
     activeTab,
     setActiveTab,
@@ -40,7 +39,6 @@ const MainAppContent: React.FC = () => {
     closeMatchCelebration,
     openChat,
     createDateInvite,
-    refreshData,
     resetAllData,
   } = useDating();
 
@@ -54,13 +52,28 @@ const MainAppContent: React.FC = () => {
   const [screenPreviewOverride, setScreenPreviewOverride] = useState<ScreenPreviewMode | null>(null);
   const [previewPhone, setPreviewPhone] = useState('+234 7089904578');
 
+  // Desktop keyboard swiping navigation listener
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (activeTab !== 'discover' || selectedProfileForDetails || isPreferencesOpen || isAuthModalOpen) return;
+      if (e.key === 'ArrowLeft') {
+        swipeProfile(false);
+      } else if (e.key === 'ArrowRight') {
+        swipeProfile(true);
+      } else if (e.key === 'ArrowUp') {
+        swipeProfile(true);
+      } else if (e.key === ' ' && currentProfile) {
+        setSelectedProfileForDetails(currentProfile);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activeTab, currentProfile, selectedProfileForDetails, isPreferencesOpen, isAuthModalOpen, swipeProfile]);
+
   // 1. Splash Screen
   if (!hasCompletedSplash) {
     return <SplashScreen onComplete={() => setHasCompletedSplash(true)} />;
   }
-
-  // Determine which screen is active for preview or natural flow
-  const currentPreviewState: ScreenPreviewMode = screenPreviewOverride || (isAuthenticated ? 'app' : 'walkthrough');
 
   // Direct Screen Previews (when selected via top bar or deep linked)
   if (screenPreviewOverride === 'landing') {
@@ -70,19 +83,23 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <AuthLandingScreen
-          isSignUp={true}
-          onContinueWithEmail={() => {
-            setAuthInitialMode('signup');
-            setIsAuthModalOpen(true);
-          }}
-          onUsePhoneNumber={() => setScreenPreviewOverride('phone_input')}
-          onSocialLogin={async (p) => {
-            await signIn(`demo.${p.toLowerCase()}@datecircle.com`);
-            setScreenPreviewOverride(null);
-          }}
-          onToggleMode={() => {}}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <AuthLandingScreen
+              isSignUp={true}
+              onContinueWithEmail={() => {
+                setAuthInitialMode('signup');
+                setIsAuthModalOpen(true);
+              }}
+              onUsePhoneNumber={() => setScreenPreviewOverride('phone_input')}
+              onSocialLogin={async (p) => {
+                await signIn(`demo.${p.toLowerCase()}@datecircle.com`);
+                setScreenPreviewOverride(null);
+              }}
+              onToggleMode={() => {}}
+            />
+          </div>
+        </div>
         <AuthModal
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
@@ -100,14 +117,18 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <PhoneInputScreen
-          initialPhone="7089904578"
-          onBack={() => setScreenPreviewOverride('landing')}
-          onContinue={(enteredPhone) => {
-            setPreviewPhone(enteredPhone);
-            setScreenPreviewOverride('phone_verification');
-          }}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <PhoneInputScreen
+              initialPhone="7089904578"
+              onBack={() => setScreenPreviewOverride('landing')}
+              onContinue={(enteredPhone) => {
+                setPreviewPhone(enteredPhone);
+                setScreenPreviewOverride('phone_verification');
+              }}
+            />
+          </div>
+        </div>
       </ResponsiveFrame>
     );
   }
@@ -119,15 +140,19 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <PhoneVerificationScreen
-          phoneNumber={previewPhone}
-          initialCode="799"
-          onBack={() => setScreenPreviewOverride('phone_input')}
-          onVerified={async (code) => {
-            await signIn('demo.phone@datecircle.com');
-            setScreenPreviewOverride(null);
-          }}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <PhoneVerificationScreen
+              phoneNumber={previewPhone}
+              initialCode="799"
+              onBack={() => setScreenPreviewOverride('phone_input')}
+              onVerified={async () => {
+                await signIn('demo.phone@datecircle.com');
+                setScreenPreviewOverride(null);
+              }}
+            />
+          </div>
+        </div>
       </ResponsiveFrame>
     );
   }
@@ -139,16 +164,20 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <PlanDateScreen
-          onBack={() => setScreenPreviewOverride('app')}
-          onSendInvite={(data) => {
-            createDateInvite(data);
-          }}
-          onNavigateTab={(tab) => {
-            setActiveTab(tab);
-            setScreenPreviewOverride('app');
-          }}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <PlanDateScreen
+              onBack={() => setScreenPreviewOverride('app')}
+              onSendInvite={(data) => {
+                createDateInvite(data);
+              }}
+              onNavigateTab={(tab) => {
+                setActiveTab(tab);
+                setScreenPreviewOverride('app');
+              }}
+            />
+          </div>
+        </div>
       </ResponsiveFrame>
     );
   }
@@ -160,12 +189,16 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <FlaggedChatScreen
-          onBack={() => setScreenPreviewOverride('app')}
-          onBlock={() => setScreenPreviewOverride('blocked_screen')}
-          onDismiss={() => setScreenPreviewOverride('app')}
-          onOpenSettings={() => setIsPreferencesOpen(true)}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <FlaggedChatScreen
+              onBack={() => setScreenPreviewOverride('app')}
+              onBlock={() => setScreenPreviewOverride('blocked_screen')}
+              onDismiss={() => setScreenPreviewOverride('app')}
+              onOpenSettings={() => setIsPreferencesOpen(true)}
+            />
+          </div>
+        </div>
       </ResponsiveFrame>
     );
   }
@@ -177,13 +210,17 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <BlockedScreen
-          onDone={() => {
-            setActiveTab('messages');
-            setScreenPreviewOverride('app');
-          }}
-          onOpenSettings={() => setIsPreferencesOpen(true)}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <BlockedScreen
+              onDone={() => {
+                setActiveTab('messages');
+                setScreenPreviewOverride('app');
+              }}
+              onOpenSettings={() => setIsPreferencesOpen(true)}
+            />
+          </div>
+        </div>
       </ResponsiveFrame>
     );
   }
@@ -196,16 +233,20 @@ const MainAppContent: React.FC = () => {
         onSelectScreenPreview={setScreenPreviewOverride}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
-        <WalkthroughCarousel
-          onGetStarted={() => {
-            setAuthInitialMode('signup');
-            setIsAuthModalOpen(true);
-          }}
-          onSignIn={() => {
-            setAuthInitialMode('signin');
-            setIsAuthModalOpen(true);
-          }}
-        />
+        <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
+          <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
+            <WalkthroughCarousel
+              onGetStarted={() => {
+                setAuthInitialMode('signup');
+                setIsAuthModalOpen(true);
+              }}
+              onSignIn={() => {
+                setAuthInitialMode('signin');
+                setIsAuthModalOpen(true);
+              }}
+            />
+          </div>
+        </div>
         <AuthModal
           isOpen={isAuthModalOpen}
           onClose={() => setIsAuthModalOpen(false)}
@@ -229,14 +270,14 @@ const MainAppContent: React.FC = () => {
       }}
       onReplaySplash={() => setHasCompletedSplash(false)}
     >
-      {/* Header */}
+      {/* Top Navigation Header */}
       <AppHeader onOpenPreferences={() => setIsPreferencesOpen(true)} />
 
       {/* Main Tab Content Area */}
-      <div className="flex-1 overflow-hidden relative flex flex-col min-h-0">
+      <div className="flex-1 overflow-hidden relative flex flex-col min-h-0 bg-[#F8F9FA]">
         {/* DISCOVER TAB */}
         {activeTab === 'discover' && (
-          <div className="flex-1 flex flex-col p-2.5 sm:p-4 relative overflow-hidden justify-between min-h-0">
+          <div className="flex-1 flex flex-col items-center justify-between p-3 sm:p-6 w-full max-w-md lg:max-w-lg xl:max-w-xl mx-auto min-h-0 overflow-hidden">
             {/* Card Deck Area */}
             <div className="relative flex-1 w-full min-h-0 flex flex-col">
               {discoverProfiles.length > 0 ? (
@@ -257,14 +298,14 @@ const MainAppContent: React.FC = () => {
                   <h3 className="text-lg sm:text-xl font-bold text-slate-midnight mb-1">
                     You've Seen Everyone!
                   </h3>
-                  <p className="text-xs text-gray-500 max-w-xs leading-relaxed mb-5 sm:mb-6">
+                  <p className="text-xs sm:text-sm text-gray-500 max-w-xs leading-relaxed mb-6">
                     You've explored all compatible singles in your area. Reset demo profiles or update your dating preferences to discover more.
                   </p>
                   <div className="flex flex-wrap justify-center gap-2.5 sm:gap-3">
                     <Button
                       onClick={resetAllData}
                       size="md"
-                      className="bg-rose-primary text-white rounded-xl text-xs gap-1.5 shadow-sm"
+                      className="bg-rose-primary text-white rounded-xl text-xs sm:text-sm gap-1.5 shadow-sm"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       <span>Reset Profiles</span>
@@ -273,7 +314,7 @@ const MainAppContent: React.FC = () => {
                       onClick={() => setIsPreferencesOpen(true)}
                       variant="outline"
                       size="md"
-                      className="rounded-xl text-xs text-gray-700"
+                      className="rounded-xl text-xs sm:text-sm text-gray-700"
                     >
                       Preferences
                     </Button>
@@ -284,12 +325,24 @@ const MainAppContent: React.FC = () => {
 
             {/* Bottom Swiping Action Controls */}
             {discoverProfiles.length > 0 && (
-              <ActionControls
-                onPass={() => swipeProfile(false)}
-                onLike={() => swipeProfile(true)}
-                onSuperlike={() => swipeProfile(true)}
-                onRewind={resetAllData}
-              />
+              <div className="w-full flex flex-col items-center gap-1 mt-2">
+                <ActionControls
+                  onPass={() => swipeProfile(false)}
+                  onLike={() => swipeProfile(true)}
+                  onSuperlike={() => swipeProfile(true)}
+                  onRewind={resetAllData}
+                />
+                {/* Desktop keyboard hint */}
+                <div className="hidden md:flex items-center gap-3 text-[11px] text-gray-400 font-medium mt-1">
+                  <span>← Pass</span>
+                  <span>•</span>
+                  <span>↑ Superlike</span>
+                  <span>•</span>
+                  <span>→ Like</span>
+                  <span>•</span>
+                  <span>Space Details</span>
+                </div>
+              </div>
             )}
           </div>
         )}
@@ -301,15 +354,13 @@ const MainAppContent: React.FC = () => {
         {activeTab === 'dates' && <DatesTab />}
 
         {/* MESSAGES TAB */}
-        {activeTab === 'messages' && (
-          activeConversation ? <ChatThread /> : <ConversationList />
-        )}
+        {activeTab === 'messages' && <MessagesTab />}
 
         {/* PROFILE TAB */}
         {activeTab === 'profile' && <ProfileView />}
       </div>
 
-      {/* Persistent Bottom Navigation */}
+      {/* Persistent Bottom Navigation (mobile only) */}
       {!activeConversation && <BottomNav />}
 
       {/* Profile Detail Modal */}
@@ -317,9 +368,9 @@ const MainAppContent: React.FC = () => {
         profile={selectedProfileForDetails}
         isOpen={!!selectedProfileForDetails}
         onClose={() => setSelectedProfileForDetails(null)}
-        onLike={(p) => swipeProfile(true)}
-        onPass={(p) => swipeProfile(false)}
-        onDirectMessage={(p) => {
+        onLike={() => swipeProfile(true)}
+        onPass={() => swipeProfile(false)}
+        onDirectMessage={() => {
           swipeProfile(true);
           setSelectedProfileForDetails(null);
         }}

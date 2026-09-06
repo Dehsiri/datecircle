@@ -3,7 +3,11 @@ import { useDating } from '../../context/DatingContext';
 import { MessageSquare, Search, Heart, Sparkles } from 'lucide-react';
 import { formatTime } from '../../lib/utils';
 
-export const ConversationList: React.FC = () => {
+interface ConversationListProps {
+  selectedConversationId?: string | null;
+}
+
+export const ConversationList: React.FC<ConversationListProps> = ({ selectedConversationId }) => {
   const { conversations, matches, openChat, setActiveTab } = useDating();
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -49,17 +53,17 @@ export const ConversationList: React.FC = () => {
                 onClick={() => openChat(`conv-${match.id}`)}
                 className="flex flex-col items-center gap-1 sm:gap-1.5 shrink-0 group focus:outline-none cursor-pointer"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full p-0.5 border-2 border-rose-primary group-hover:scale-105 transition-all shadow-xs relative">
+                <div className="w-13 h-13 sm:w-15 sm:h-15 rounded-full p-0.5 border-2 border-rose-primary group-hover:scale-105 transition-all shadow-xs relative">
                   <img
                     src={match.otherUser.avatarUrl}
                     alt={match.otherUser.fullName}
                     className="w-full h-full rounded-full object-cover"
                   />
-                  <div className="absolute bottom-0 right-0 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-rose-primary text-white flex items-center justify-center text-[8px] sm:text-[9px] border border-white">
+                  <div className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-rose-primary text-white flex items-center justify-center text-[8px] border border-white">
                     ❤️
                   </div>
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-bold text-slate-midnight truncate max-w-[56px] sm:max-w-[64px]">
+                <span className="text-[10px] sm:text-[11px] font-bold text-slate-midnight truncate max-w-[56px] sm:max-w-[60px]">
                   {match.otherUser.fullName.split(' ')[0]}
                 </span>
               </button>
@@ -89,36 +93,43 @@ export const ConversationList: React.FC = () => {
             </button>
           </div>
         ) : (
-          filteredConversations.map((conv) => (
-            <div
-              key={conv.id}
-              onClick={() => openChat(conv.id)}
-              className="p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3 hover:bg-gray-50/80 cursor-pointer transition-colors"
-            >
-              <div className="relative shrink-0">
-                <img
-                  src={conv.otherUser.avatarUrl}
-                  alt={conv.otherUser.fullName}
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-gray-100 shadow-xs"
-                />
-                <span className="absolute bottom-0 right-0 w-3 h-3 sm:w-3.5 sm:h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center justify-between mb-0.5 sm:mb-1">
-                  <h4 className="text-xs sm:text-sm font-bold text-slate-midnight truncate">
-                    {conv.otherUser.fullName}
-                  </h4>
-                  <span className="text-[10px] text-gray-400 font-medium shrink-0 ml-2">
-                    {conv.lastMessageAt ? formatTime(conv.lastMessageAt) : 'New'}
-                  </span>
+          filteredConversations.map((conv) => {
+            const isSelected = selectedConversationId === conv.id;
+            return (
+              <div
+                key={conv.id}
+                onClick={() => openChat(conv.id)}
+                className={`p-3 sm:p-4 flex items-center gap-2.5 sm:gap-3 cursor-pointer transition-colors ${
+                  isSelected
+                    ? 'bg-rose-50/70 border-l-4 border-rose-primary'
+                    : 'hover:bg-gray-50/80'
+                }`}
+              >
+                <div className="relative shrink-0">
+                  <img
+                    src={conv.otherUser.avatarUrl}
+                    alt={conv.otherUser.fullName}
+                    className="w-11 h-11 sm:w-13 sm:h-13 rounded-full object-cover border border-gray-100 shadow-xs"
+                  />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
                 </div>
-                <p className="text-xs text-gray-500 truncate font-normal">
-                  {conv.lastMessage || 'Say hello and plan a date!'}
-                </p>
+
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-0.5 sm:mb-1">
+                    <h4 className="text-xs sm:text-sm font-bold text-slate-midnight truncate">
+                      {conv.otherUser.fullName}
+                    </h4>
+                    <span className="text-[10px] text-gray-400 font-medium shrink-0 ml-2">
+                      {conv.lastMessageAt ? formatTime(conv.lastMessageAt) : 'New'}
+                    </span>
+                  </div>
+                  <p className="text-xs text-gray-500 truncate font-normal">
+                    {conv.lastMessage || 'Say hello and plan a date!'}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>
