@@ -30,10 +30,10 @@ An intentional dating application designed and developed to eliminate post-match
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Dehsiri/http-localhost-3000-.git
+git clone https://github.com/Dehsiri/datecircle.git
 
 # 2. Navigate to project
-cd http-localhost-3000-
+cd datecircle
 
 # 3. Install dependencies
 npm install
