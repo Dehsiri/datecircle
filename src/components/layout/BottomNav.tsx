@@ -4,11 +4,16 @@ import { ActiveTab } from '../../types';
 import { Copy, Heart, Calendar, MessageSquare, User } from 'lucide-react';
 
 export const BottomNav: React.FC = () => {
-  const { activeTab, setActiveTab, matches, conversations } = useDating();
+  const { activeTab, setActiveTab, matches, conversations, dateInvites } = useDating();
+
+  const activeDatesCount = dateInvites.filter(
+    (d) => d.status === 'pending' || d.status === 'accepted'
+  ).length;
 
   const navItems = [
     { id: 'discover' as ActiveTab, label: 'Discover', icon: Copy },
     { id: 'matches' as ActiveTab, label: 'Matches', icon: Heart, badge: matches.length > 0 },
+    { id: 'dates' as ActiveTab, label: 'Dates', icon: Calendar, badge: activeDatesCount > 0 },
     { id: 'messages' as ActiveTab, label: 'Messages', icon: MessageSquare, badge: conversations.length > 0 },
     { id: 'profile' as ActiveTab, label: 'Profile', icon: User },
   ];

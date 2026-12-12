@@ -37,10 +37,16 @@ export const ResponsiveFrame: React.FC<ResponsiveFrameProps> = ({
     { id: 'blocked_screen', label: 'Blocked User Screen' },
   ];
 
+  const isMainApp = currentScreenPreview === 'app';
+
   return (
-    <div className="min-h-screen min-h-[100dvh] w-full bg-[#F8F9FA] flex flex-col relative overflow-x-hidden font-sans selection:bg-[#E94057]/20 selection:text-[#E94057]">
+    <div
+      className={`${
+        isMainApp ? 'h-screen h-[100dvh] overflow-hidden' : 'min-h-screen min-h-[100dvh] overflow-x-hidden'
+      } w-full bg-[#F8F9FA] flex flex-col relative font-sans selection:bg-[#E94057]/20 selection:text-[#E94057]`}
+    >
       {/* Main Responsive Web Application Container */}
-      <div className="flex-1 flex flex-col w-full min-h-0">
+      <div className="flex-1 flex flex-col w-full min-h-0 overflow-hidden">
         {children}
       </div>
 

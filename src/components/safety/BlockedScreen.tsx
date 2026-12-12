@@ -21,7 +21,7 @@ export const BlockedScreen: React.FC<BlockedScreenProps> = ({
   const activePartner = partner || SEED_PROFILES[2];
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
-  const partnerFirstName = activePartner.fullName.split(' ')[0] || 'Ambibola';
+  const partnerFirstName = activePartner.fullName.split(' ')[0] || 'Abimbola';
 
   return (
     <div className="h-full min-h-full bg-white flex flex-col justify-between relative overflow-hidden select-none text-center">

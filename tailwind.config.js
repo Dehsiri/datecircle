@@ -31,12 +31,31 @@ export default {
         display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
         script: ['Alex Brush', 'Playfair Display', 'cursive', 'serif'],
       },
+      spacing: {
+        '4.5': '1.125rem',
+        '13': '3.25rem',
+        '15': '3.75rem',
+        '18': '4.5rem',
+      },
       boxShadow: {
+        '2xs': '0 1px 1px 0 rgba(0, 0, 0, 0.04)',
+        'xs': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
         'card': '0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04)',
         'float': '0 20px 35px -10px rgba(229, 57, 80, 0.25)',
         'modal': '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
       },
+      dropShadow: {
+        'xs': '0 1px 1px rgba(0, 0, 0, 0.05)',
+      },
+      backdropBlur: {
+        'xs': '2px',
+      },
+      borderWidth: {
+        '3': '3px',
+      },
       borderRadius: {
+        '2xs': '0.125rem',
+        'xs': '0.25rem',
         '3xl': '1.5rem',
         '4xl': '2rem',
       }

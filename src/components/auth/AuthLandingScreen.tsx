@@ -18,6 +18,7 @@ export const AuthLandingScreen: React.FC<AuthLandingScreenProps> = ({
   onToggleMode,
 }) => {
   const [socialLoading, setSocialLoading] = useState<string | null>(null);
+  const [legalDoc, setLegalDoc] = useState<'terms' | 'privacy' | null>(null);
 
   const handleSocial = (provider: string) => {
     setSocialLoading(provider);
@@ -30,7 +31,7 @@ export const AuthLandingScreen: React.FC<AuthLandingScreenProps> = ({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -15 }}
       transition={{ duration: 0.3 }}
-      className="h-full min-h-screen min-h-[100dvh] sm:min-h-0 bg-white flex flex-col justify-between p-4 sm:p-8 max-w-md mx-auto select-none safe-top safe-bottom overflow-y-auto no-scrollbar"
+      className="h-full min-h-screen min-h-[100dvh] sm:min-h-0 bg-white flex flex-col justify-between p-4 sm:p-8 max-w-md mx-auto select-none safe-top safe-bottom overflow-y-auto no-scrollbar relative"
     >
       {/* Top Section with Centered Brand Ribbon Heart Logo */}
       <div className="flex-1 flex flex-col items-center justify-center pt-4 sm:pt-8">
@@ -141,14 +142,44 @@ export const AuthLandingScreen: React.FC<AuthLandingScreenProps> = ({
         )}
 
         <div className="flex justify-center items-center gap-5 sm:gap-6 text-xs text-[#E94057] font-medium">
-          <a href="#terms" className="hover:underline">
+          <button
+            type="button"
+            onClick={() => setLegalDoc('terms')}
+            className="hover:underline cursor-pointer"
+          >
             Terms of use
-          </a>
-          <a href="#privacy" className="hover:underline">
+          </button>
+          <button
+            type="button"
+            onClick={() => setLegalDoc('privacy')}
+            className="hover:underline cursor-pointer"
+          >
             Privacy Policy
-          </a>
+          </button>
         </div>
       </div>
+
+      {legalDoc && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl text-left space-y-3">
+            <h3 className="text-base font-bold text-[#1A1D28]">
+              {legalDoc === 'terms' ? 'Terms of Use' : 'Privacy Policy'}
+            </h3>
+            <p className="text-xs text-gray-600 leading-relaxed">
+              {legalDoc === 'terms'
+                ? 'Date Circle encourages respectful, intentional connections and safe in-person meetups at public venues. Harassment, spam, or impersonation is strictly prohibited.'
+                : 'Your profile details, preferences, matches, and date plans are stored locally in your browser during demo mode and are never shared with third parties.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setLegalDoc(null)}
+              className="w-full py-2.5 rounded-xl bg-[#E94057] text-white text-xs font-bold hover:bg-[#D8324A] transition-colors cursor-pointer"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      )}
     </motion.div>
   );
 };

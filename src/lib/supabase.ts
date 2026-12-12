@@ -246,6 +246,48 @@ export const dbService = {
     return undefined;
   },
 
+  // Undo last swipe without wiping unrelated matches/chats
+  getSwipedIdsCount(): number {
+    return getStored<string[]>(STORAGE_KEYS.SWIPED_IDS, []).length;
+  },
+
+  rewindLastSwipe(): UserProfile | null {
+    const swipedIds = getStored<string[]>(STORAGE_KEYS.SWIPED_IDS, []);
+    if (swipedIds.length === 0) return null;
+
+    const lastTargetId = swipedIds.pop()!;
+    setStored(STORAGE_KEYS.SWIPED_IDS, swipedIds);
+
+    // Remove the most recent like record for this target
+    const likes = getStored<LikeAction[]>(STORAGE_KEYS.LIKES, []);
+    const lastLikeIdx = [...likes].reverse().findIndex((l) => l.targetUserId === lastTargetId);
+    if (lastLikeIdx !== -1) {
+      const actualIdx = likes.length - 1 - lastLikeIdx;
+      likes.splice(actualIdx, 1);
+      setStored(STORAGE_KEYS.LIKES, likes);
+    }
+
+    // Remove any match & conversation created for this target to prevent duplicates on re-swipe
+    const matches = getStored<Match[]>(STORAGE_KEYS.MATCHES, []);
+    const removedMatchIds = matches
+      .filter((m) => m.user2Id === lastTargetId)
+      .map((m) => m.id);
+    if (removedMatchIds.length > 0) {
+      setStored(
+        STORAGE_KEYS.MATCHES,
+        matches.filter((m) => m.user2Id !== lastTargetId)
+      );
+
+      const conversations = getStored<Conversation[]>(STORAGE_KEYS.CONVERSATIONS, []);
+      setStored(
+        STORAGE_KEYS.CONVERSATIONS,
+        conversations.filter((c) => !removedMatchIds.includes(c.matchId))
+      );
+    }
+
+    return SEED_PROFILES.find((p) => p.id === lastTargetId) || null;
+  },
+
   // Reset demo state
   resetDemoData(): void {
     Object.values(STORAGE_KEYS).forEach((k) => localStorage.removeItem(k));

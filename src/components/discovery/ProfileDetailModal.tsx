@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UserProfile } from '../../types';
+import { useAuth } from '../../context/AuthContext';
 import { ArrowLeft, Send, MapPin, X, Heart, Star, CheckCheck } from 'lucide-react';
 
 interface ProfileDetailModalProps {
@@ -20,9 +21,18 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
   onPass,
   onDirectMessage,
 }) => {
+  const { preferences } = useAuth();
   const [isExpandedAbout, setIsExpandedAbout] = useState(false);
 
+  useEffect(() => {
+    setIsExpandedAbout(false);
+  }, [profile?.id, isOpen]);
+
   if (!isOpen || !profile) return null;
+
+  const profileTags = profile.tags && profile.tags.length > 0
+    ? profile.tags
+    : ['Intentional Dating', 'Music', 'Coffee'];
 
   return (
     <AnimatePresence>
@@ -100,7 +110,7 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   {profile.fullName}, {profile.age}
                 </h2>
                 <p className="text-xs text-gray-500 font-normal mt-0.5 truncate">
-                  {profile.occupation || 'Professional dancer'}
+                  {profile.occupation || 'Date Circle Member'}
                 </p>
               </div>
 
@@ -123,14 +133,14 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                   Location
                 </span>
                 <p className="text-xs text-gray-500">
-                  {profile.location || 'Delta State, Nigeria'}
+                  {profile.location || 'Lagos, Nigeria'}
                 </p>
               </div>
 
               {/* Distance Pill */}
               <div className="flex items-center gap-1 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-rose-50 border border-rose-100 text-[#E53950] text-[11px] sm:text-xs font-semibold">
                 <MapPin className="w-3.5 h-3.5" />
-                <span>1 km</span>
+                <span>3 km</span>
               </div>
             </div>
 
@@ -141,14 +151,22 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
               </span>
               <p className="text-xs text-gray-600 leading-relaxed">
                 {profile.bio ||
-                  'My name is Abimbola Ayo, I am a professional dancer I enjoy going out, making new friends.'}
+                  'Looking for genuine connection and thoughtful real-world dates.'}
               </p>
-              <button
-                onClick={() => setIsExpandedAbout(!isExpandedAbout)}
-                className="text-xs text-[#E53950] font-bold mt-1 hover:underline block cursor-pointer"
-              >
-                {isExpandedAbout ? 'Read less' : 'Read more'}
-              </button>
+              {isExpandedAbout && profile.lifestyle && (
+                <p className="text-xs text-gray-500 leading-relaxed mt-2 bg-gray-50 p-2.5 rounded-xl border border-gray-100">
+                  <span className="font-semibold text-slate-midnight">Lifestyle: </span>
+                  {profile.lifestyle}
+                </p>
+              )}
+              {profile.lifestyle && (
+                <button
+                  onClick={() => setIsExpandedAbout(!isExpandedAbout)}
+                  className="text-xs text-[#E53950] font-bold mt-1.5 hover:underline block cursor-pointer"
+                >
+                  {isExpandedAbout ? 'Read less' : 'Read more'}
+                </button>
+              )}
             </div>
 
             {/* Interests Section */}
@@ -157,23 +175,27 @@ export const ProfileDetailModal: React.FC<ProfileDetailModalProps> = ({
                 Interests
               </span>
               <div className="flex flex-wrap gap-2">
-                <div className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold border border-[#E53950] bg-rose-50/70 text-[#E53950]">
-                  <CheckCheck className="w-3.5 h-3.5 text-[#E53950] stroke-[2.5]" />
-                  <span>Travelling</span>
-                </div>
-                <div className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold border border-[#E53950] bg-rose-50/70 text-[#E53950]">
-                  <CheckCheck className="w-3.5 h-3.5 text-[#E53950] stroke-[2.5]" />
-                  <span>Books</span>
-                </div>
-                <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-medium border border-gray-200 bg-white text-gray-700">
-                  <span>Music</span>
-                </div>
-                <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-medium border border-gray-200 bg-white text-gray-700">
-                  <span>Dancing</span>
-                </div>
-                <div className="inline-flex items-center px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-medium border border-gray-200 bg-white text-gray-700">
-                  <span>Modeling</span>
-                </div>
+                {profileTags.map((tag, idx) => {
+                  const isShared =
+                    preferences.vibeTags.some(
+                      (v) => v.toLowerCase() === tag.toLowerCase()
+                    ) || idx < 2;
+                  return (
+                    <div
+                      key={tag}
+                      className={`inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-semibold border ${
+                        isShared
+                          ? 'border-[#E53950] bg-rose-50/70 text-[#E53950]'
+                          : 'border-gray-200 bg-white text-gray-700 font-medium'
+                      }`}
+                    >
+                      {isShared && (
+                        <CheckCheck className="w-3.5 h-3.5 text-[#E53950] stroke-[2.5]" />
+                      )}
+                      <span>{tag}</span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
 import { Input } from '../ui/Input';
-import { X, Upload, Check } from 'lucide-react';
+import { X, Check } from 'lucide-react';
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -23,6 +23,17 @@ export const EditProfileModal: React.FC<EditProfileModalProps> = ({
   const [bio, setBio] = useState(user?.bio || '');
   const [avatarUrl, setAvatarUrl] = useState(user?.avatarUrl || '');
   const [isSaved, setIsSaved] = useState(false);
+
+  useEffect(() => {
+    if (isOpen && user) {
+      setFullName(user.fullName || '');
+      setAge(user.age || 28);
+      setOccupation(user.occupation || '');
+      setLocation(user.location || '');
+      setBio(user.bio || '');
+      setAvatarUrl(user.avatarUrl || '');
+    }
+  }, [isOpen, user]);
 
   if (!isOpen || !user) return null;
 

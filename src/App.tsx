@@ -34,6 +34,8 @@ const MainAppContent: React.FC = () => {
     discoverProfiles,
     currentProfile,
     swipeProfile,
+    rewindLastSwipe,
+    canRewind,
     activeConversation,
     newMatch,
     closeMatchCelebration,
@@ -51,6 +53,22 @@ const MainAppContent: React.FC = () => {
   // Screen Preview selector state (allows direct jumping to any attached screen)
   const [screenPreviewOverride, setScreenPreviewOverride] = useState<ScreenPreviewMode | null>(null);
   const [previewPhone, setPreviewPhone] = useState('+234 7089904578');
+  const prevAuthRef = React.useRef(isAuthenticated);
+
+  useEffect(() => {
+    if (prevAuthRef.current && !isAuthenticated) {
+      setScreenPreviewOverride(null);
+    }
+    prevAuthRef.current = isAuthenticated;
+  }, [isAuthenticated]);
+
+  const handleSelectScreenPreview = (mode: ScreenPreviewMode) => {
+    if (mode === 'app' && isAuthenticated) {
+      setScreenPreviewOverride(null);
+    } else {
+      setScreenPreviewOverride(mode);
+    }
+  };
 
   // Desktop keyboard swiping navigation listener
   useEffect(() => {
@@ -80,7 +98,7 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="landing"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
@@ -114,7 +132,7 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="phone_input"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
@@ -137,7 +155,7 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="phone_verification"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
@@ -161,19 +179,19 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="plan_date"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
           <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
             <PlanDateScreen
-              onBack={() => setScreenPreviewOverride('app')}
+              onBack={() => handleSelectScreenPreview('app')}
               onSendInvite={(data) => {
                 createDateInvite(data);
               }}
               onNavigateTab={(tab) => {
                 setActiveTab(tab);
-                setScreenPreviewOverride('app');
+                handleSelectScreenPreview('app');
               }}
             />
           </div>
@@ -186,15 +204,15 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="flagged_chat"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
           <div className="w-full max-w-md bg-white rounded-3xl sm:rounded-4xl shadow-xl border border-gray-100 overflow-hidden">
             <FlaggedChatScreen
-              onBack={() => setScreenPreviewOverride('app')}
+              onBack={() => handleSelectScreenPreview('app')}
               onBlock={() => setScreenPreviewOverride('blocked_screen')}
-              onDismiss={() => setScreenPreviewOverride('app')}
+              onDismiss={() => handleSelectScreenPreview('app')}
               onOpenSettings={() => setIsPreferencesOpen(true)}
             />
           </div>
@@ -207,7 +225,7 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="blocked_screen"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
@@ -215,7 +233,7 @@ const MainAppContent: React.FC = () => {
             <BlockedScreen
               onDone={() => {
                 setActiveTab('messages');
-                setScreenPreviewOverride('app');
+                handleSelectScreenPreview('app');
               }}
               onOpenSettings={() => setIsPreferencesOpen(true)}
             />
@@ -230,7 +248,7 @@ const MainAppContent: React.FC = () => {
     return (
       <ResponsiveFrame
         currentScreenPreview="walkthrough"
-        onSelectScreenPreview={setScreenPreviewOverride}
+        onSelectScreenPreview={handleSelectScreenPreview}
         onReplaySplash={() => setHasCompletedSplash(false)}
       >
         <div className="flex-1 flex items-center justify-center p-4 sm:p-8 bg-[#F8F9FA]">
@@ -261,13 +279,7 @@ const MainAppContent: React.FC = () => {
   return (
     <ResponsiveFrame
       currentScreenPreview={screenPreviewOverride || 'app'}
-      onSelectScreenPreview={(m) => {
-        if (m === 'app') {
-          setScreenPreviewOverride(null);
-        } else {
-          setScreenPreviewOverride(m);
-        }
-      }}
+      onSelectScreenPreview={handleSelectScreenPreview}
       onReplaySplash={() => setHasCompletedSplash(false)}
     >
       {/* Top Navigation Header */}
@@ -330,7 +342,8 @@ const MainAppContent: React.FC = () => {
                   onPass={() => swipeProfile(false)}
                   onLike={() => swipeProfile(true)}
                   onSuperlike={() => swipeProfile(true)}
-                  onRewind={resetAllData}
+                  onRewind={rewindLastSwipe}
+                  canRewind={canRewind}
                 />
                 {/* Desktop keyboard hint */}
                 <div className="hidden md:flex items-center gap-3 text-[11px] text-gray-400 font-medium mt-1">
@@ -371,8 +384,12 @@ const MainAppContent: React.FC = () => {
         onLike={() => swipeProfile(true)}
         onPass={() => swipeProfile(false)}
         onDirectMessage={() => {
-          swipeProfile(true);
+          const result = swipeProfile(true);
           setSelectedProfileForDetails(null);
+          if (result?.isMatch && result.match) {
+            closeMatchCelebration();
+            openChat(`conv-${result.match.id}`);
+          }
         }}
       />
 

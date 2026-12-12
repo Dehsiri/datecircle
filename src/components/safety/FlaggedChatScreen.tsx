@@ -25,7 +25,7 @@ export const FlaggedChatScreen: React.FC<FlaggedChatScreenProps> = ({
   const activePartner = partner || SEED_PROFILES[2];
   const [isReportModalOpen, setIsReportModalOpen] = useState(false);
 
-  const partnerFirstName = activePartner.fullName.split(' ')[0] || 'Ambibola';
+  const partnerFirstName = activePartner.fullName.split(' ')[0] || 'Abimbola';
 
   return (
     <div className="h-full min-h-full bg-white flex flex-col justify-between relative overflow-hidden select-none text-left">
@@ -72,7 +72,7 @@ export const FlaggedChatScreen: React.FC<FlaggedChatScreenProps> = ({
             />
             <div className="min-w-0">
               <h2 className="text-sm sm:text-[15px] font-extrabold text-[#1A1D28] tracking-tight leading-tight truncate">
-                {activePartner.fullName || 'Ambibola Ayo'}, {activePartner.age || 24}
+                {activePartner.fullName || 'Abimbola Ayo'}, {activePartner.age || 24}
               </h2>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <span className="w-2 h-2 rounded-full bg-[#22C55E]"></span>

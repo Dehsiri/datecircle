@@ -35,9 +35,10 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
   const [dateFormatted, setDateFormatted] = useState<string>('Sat, Aug 26');
   const [timeFormatted, setTimeFormatted] = useState<string>('6:30 PM');
   const [note, setNote] = useState<string>(
-    '“Excited to fianlly meet- I know a great spot near Delta Mall....”'
+    'Excited to finally meet — I know a great spot near Delta Mall!'
   );
   const [isSent, setIsSent] = useState(false);
+  const [showQuickPicks, setShowQuickPicks] = useState(false);
 
   if (!isOpen || !partner) return null;
 
@@ -63,12 +64,12 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
   const vibes = [
     {
       id: 'Restaurant' as DateVibe,
-      label: 'Resraurant',
+      label: 'Restaurant',
       icon: Utensils,
     },
     {
       id: 'Coffee' as DateVibe,
-      label: 'Cofee',
+      label: 'Coffee',
       icon: Coffee,
     },
     {
@@ -77,6 +78,9 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
       icon: Film,
     },
   ];
+
+  const quickDates = ['Sat, Aug 26', 'Sun, Aug 27', 'Fri, Sep 1', 'Sat, Sep 2'];
+  const quickTimes = ['5:00 PM', '6:30 PM', '7:30 PM', '8:00 PM'];
 
   return (
     <AnimatePresence>
@@ -102,8 +106,15 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
             </h2>
 
             <button
-              className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200 bg-white flex items-center justify-center text-[#EA4358] hover:bg-rose-50/50 active:scale-95 transition-all cursor-pointer shadow-2xs shrink-0"
-              aria-label="Filter"
+              type="button"
+              onClick={() => setShowQuickPicks((prev) => !prev)}
+              className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center transition-all cursor-pointer shadow-2xs shrink-0 active:scale-95 ${
+                showQuickPicks
+                  ? 'border-[#EA4358] bg-rose-50 text-[#EA4358]'
+                  : 'border-gray-200 bg-white text-[#EA4358] hover:bg-rose-50/50'
+              }`}
+              aria-label="Quick date options"
+              title="Quick date & time picks"
             >
               <SlidersHorizontal className="w-4 h-4 stroke-[2.2]" />
             </button>
@@ -119,13 +130,51 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
               />
               <div>
                 <p className="text-[12px] text-gray-500 font-normal leading-tight">
-                  Planing a date with
+                  Planning a date with
                 </p>
                 <h3 className="text-sm font-bold text-[#1A1D28] tracking-tight mt-0.5">
-                  {partner.fullName || 'Ambibola Ayo'}, {partner.age || 24}
+                  {partner.fullName || 'Abimbola Ayo'}, {partner.age || 24}
                 </h3>
               </div>
             </div>
+
+            {showQuickPicks && (
+              <div className="bg-gray-50 border border-gray-200/80 rounded-2xl p-3 space-y-2">
+                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider">Quick Picks</div>
+                <div className="flex flex-wrap gap-1.5">
+                  {quickDates.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => setDateFormatted(d)}
+                      className={`px-2 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                        dateFormatted === d
+                          ? 'bg-[#EA4358] text-white border-[#EA4358]'
+                          : 'bg-white text-gray-700 border-gray-200'
+                      }`}
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {quickTimes.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTimeFormatted(t)}
+                      className={`px-2 py-1 rounded-lg text-[11px] font-semibold border cursor-pointer ${
+                        timeFormatted === t
+                          ? 'bg-[#6366F1] text-white border-[#6366F1]'
+                          : 'bg-white text-gray-700 border-gray-200'
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Section: WHEN */}
             <div>
@@ -213,7 +262,7 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
                   rows={2}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder="“Excited to fianlly meet- I know a great spot near Delta Mall....”"
+                  placeholder="Excited to finally meet — I know a great spot near Delta Mall!"
                   className="w-full bg-transparent text-xs text-[#4B5563] outline-none resize-none leading-relaxed placeholder:text-gray-400 font-medium"
                 />
               </div>

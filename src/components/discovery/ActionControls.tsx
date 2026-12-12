@@ -6,6 +6,7 @@ interface ActionControlsProps {
   onLike: () => void;
   onSuperlike?: () => void;
   onRewind?: () => void;
+  canRewind?: boolean;
   disabled?: boolean;
 }
 
@@ -14,6 +15,7 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
   onLike,
   onSuperlike,
   onRewind,
+  canRewind = true,
   disabled = false,
 }) => {
   return (
@@ -21,9 +23,10 @@ export const ActionControls: React.FC<ActionControlsProps> = ({
       {/* Rewind */}
       <button
         onClick={onRewind}
-        disabled={disabled}
-        className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-amber-500 hover:bg-amber-50 hover:scale-105 active:scale-95 transition-all disabled:opacity-40 cursor-pointer shrink-0"
+        disabled={disabled || !canRewind}
+        className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-gray-100 shadow-sm flex items-center justify-center text-amber-500 hover:bg-amber-50 hover:scale-105 active:scale-95 transition-all disabled:opacity-40 disabled:pointer-events-none cursor-pointer shrink-0"
         aria-label="Rewind"
+        title="Undo last swipe"
       >
         <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>

@@ -50,7 +50,7 @@ export const MatchCelebrationModal: React.FC<MatchCelebrationModalProps> = ({
             {/* Current User Avatar */}
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 border-white shadow-lg absolute left-10 sm:left-14 z-10">
               <img
-                src={user?.avatarUrl || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80'}
+                src={user?.avatarUrl || '/assets/man-striped-sweater.jpg'}
                 alt="You"
                 className="w-full h-full object-cover"
               />

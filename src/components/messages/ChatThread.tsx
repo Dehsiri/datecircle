@@ -30,6 +30,12 @@ export const ChatThread: React.FC = () => {
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setIsBlockedState(false);
+    setIsSafetyViewActive(false);
+    setIsMenuOpen(false);
+  }, [activeConversation?.id]);
+
+  useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, dateInvites]);
 

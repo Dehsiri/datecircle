@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
@@ -28,6 +28,16 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
     preferences.relationshipIntent
   );
   const [isSaved, setIsSaved] = useState(false);
+
+  useEffect(() => {
+    if (isOpen) {
+      setInterestedIn(preferences.interestedIn);
+      setMinAge(preferences.minAge);
+      setMaxAge(preferences.maxAge);
+      setMaxDistanceKm(preferences.maxDistanceKm);
+      setRelationshipIntent(preferences.relationshipIntent);
+    }
+  }, [isOpen, preferences]);
 
   if (!isOpen) return null;
 
@@ -94,23 +104,37 @@ export const PreferencesModal: React.FC<PreferencesModalProps> = ({
               </div>
             </div>
 
-            {/* Age Range Slider */}
-            <div>
-              <div className="flex justify-between items-center mb-1 text-xs">
+            {/* Age Range Sliders */}
+            <div className="space-y-2">
+              <div className="flex justify-between items-center text-xs">
                 <span className="font-bold text-slate-midnight">Age Range</span>
                 <span className="text-rose-primary font-bold">
                   {minAge} - {maxAge} years
                 </span>
               </div>
-              <div className="flex items-center gap-3">
-                <input
-                  type="range"
-                  min={18}
-                  max={65}
-                  value={maxAge}
-                  onChange={(e) => setMaxAge(Number(e.target.value))}
-                  className="w-full accent-rose-primary"
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <span className="block text-[10px] text-gray-400 font-semibold mb-0.5">Min Age ({minAge})</span>
+                  <input
+                    type="range"
+                    min={18}
+                    max={maxAge}
+                    value={minAge}
+                    onChange={(e) => setMinAge(Math.min(Number(e.target.value), maxAge))}
+                    className="w-full accent-rose-primary"
+                  />
+                </div>
+                <div>
+                  <span className="block text-[10px] text-gray-400 font-semibold mb-0.5">Max Age ({maxAge})</span>
+                  <input
+                    type="range"
+                    min={minAge}
+                    max={65}
+                    value={maxAge}
+                    onChange={(e) => setMaxAge(Math.max(Number(e.target.value), minAge))}
+                    className="w-full accent-rose-primary"
+                  />
+                </div>
               </div>
             </div>
 

@@ -13,7 +13,7 @@ interface ReportModalProps {
 export const ReportModal: React.FC<ReportModalProps> = ({
   isOpen,
   onClose,
-  targetName = 'Ambibola Ayo',
+  targetName = 'Abimbola Ayo',
   onReportSubmitted,
 }) => {
   const [selectedReason, setSelectedReason] = useState<string>('Inappropriate or explicit content');
@@ -145,7 +145,7 @@ export const ReportModal: React.FC<ReportModalProps> = ({
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 sm:py-3 rounded-xl bg-[#EA4358] hover:bg-[#D42A42] text-white text-xs font-bold transition-all shadow-xs active:scale-98 cursor-pointer"
+                  className="flex-1 py-2.5 sm:py-3 rounded-xl bg-[#EA4358] hover:bg-[#D42A42] text-white text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
                 >
                   Submit Report
                 </button>

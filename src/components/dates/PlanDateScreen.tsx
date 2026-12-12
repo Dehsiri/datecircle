@@ -49,12 +49,14 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
   const [dateFormatted, setDateFormatted] = useState<string>('Sat, Aug 26');
   const [timeFormatted, setTimeFormatted] = useState<string>('6:30 PM');
   const [note, setNote] = useState<string>(
-    '“Excited to fianlly meet- I know a great spot near Delta Mall....”'
+    'Excited to finally meet — I know a great spot near Delta Mall!'
   );
   const [isSent, setIsSent] = useState(false);
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [isTimePickerOpen, setIsTimePickerOpen] = useState(false);
+  const [selectedAtmosphere, setSelectedAtmosphere] = useState<string>('Cozy & Intimate');
+  const [selectedBudget, setSelectedBudget] = useState<string>('$$');
 
   // Quick Date Options
   const dateOptions = [
@@ -111,12 +113,12 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
   const vibes = [
     {
       id: 'Restaurant' as DateVibe,
-      label: 'Resraurant', // Matching exact label from mockup
+      label: 'Restaurant',
       icon: Utensils,
     },
     {
       id: 'Coffee' as DateVibe,
-      label: 'Cofee', // Matching exact label from mockup
+      label: 'Coffee',
       icon: Coffee,
     },
     {
@@ -187,10 +189,10 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
           />
           <div>
             <p className="text-[12px] text-gray-500 font-normal leading-tight">
-              Planing a date with
+              Planning a date with
             </p>
             <h3 className="text-sm sm:text-[15px] font-bold text-[#1A1D28] tracking-tight mt-0.5">
-              {activePartner.fullName || 'Ambibola Ayo'}, {activePartner.age || 24}
+              {activePartner.fullName || 'Abimbola Ayo'}, {activePartner.age || 24}
             </h3>
           </div>
         </div>
@@ -283,7 +285,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
               rows={2}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              placeholder="“Excited to fianlly meet- I know a great spot near Delta Mall....”"
+              placeholder="Excited to finally meet — I know a great spot near Delta Mall!"
               className="w-full bg-transparent text-xs sm:text-[13px] text-[#4B5563] outline-none resize-none leading-relaxed placeholder:text-gray-400 font-medium"
             />
           </div>
@@ -504,17 +506,19 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                 <div>
                   <span className="font-bold text-gray-800 block mb-1.5">Date Atmosphere</span>
                   <div className="flex flex-wrap gap-1.5">
-                    {['Cozy & Intimate', 'Lively & Upbeat', 'Outdoor Patio', 'Fine Dining'].map((tag, idx) => (
-                      <span
+                    {['Cozy & Intimate', 'Lively & Upbeat', 'Outdoor Patio', 'Fine Dining'].map((tag) => (
+                      <button
                         key={tag}
-                        className={`px-2.5 py-1 rounded-lg font-semibold border ${
-                          idx === 0
+                        type="button"
+                        onClick={() => setSelectedAtmosphere(tag)}
+                        className={`px-2.5 py-1 rounded-lg font-semibold border cursor-pointer transition-colors ${
+                          selectedAtmosphere === tag
                             ? 'border-[#EA4358] bg-rose-50 text-[#EA4358]'
-                            : 'border-gray-200 bg-gray-50 text-gray-600'
+                            : 'border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100'
                         }`}
                       >
                         {tag}
-                      </span>
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -522,17 +526,19 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
                 <div>
                   <span className="font-bold text-gray-800 block mb-1.5">Budget Preference</span>
                   <div className="flex gap-2">
-                    {['$', '$$', '$$$', '$$$$'].map((b, idx) => (
-                      <span
+                    {['$', '$$', '$$$', '$$$$'].map((b) => (
+                      <button
                         key={b}
-                        className={`flex-1 py-1.5 text-center rounded-lg font-bold border ${
-                          idx === 1
+                        type="button"
+                        onClick={() => setSelectedBudget(b)}
+                        className={`flex-1 py-1.5 text-center rounded-lg font-bold border cursor-pointer transition-colors ${
+                          selectedBudget === b
                             ? 'border-[#EA4358] bg-rose-50 text-[#EA4358]'
-                            : 'border-gray-200 bg-gray-50 text-gray-600'
+                            : 'border-gray-200 bg-gray-50 text-gray-600 hover:bg-gray-100'
                         }`}
                       >
                         {b}
-                      </span>
+                      </button>
                     ))}
                   </div>
                 </div>
