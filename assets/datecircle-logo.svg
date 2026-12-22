@@ -1,0 +1,126 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Left Ribbon Gradient (Soft glowing rose pink to rich crimson) -->
+    <linearGradient id="dcRibbonLeft" x1="30" y1="35" x2="150" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F47195" />
+      <stop offset="35%" stop-color="#E84570" />
+      <stop offset="70%" stop-color="#D92454" />
+      <stop offset="100%" stop-color="#C0123E" />
+    </linearGradient>
+
+    <!-- Right Ribbon Gradient (Deep vibrant raspberry to dark ruby) -->
+    <linearGradient id="dcRibbonRight" x1="210" y1="35" x2="90" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E83866" />
+      <stop offset="45%" stop-color="#D51E4E" />
+      <stop offset="85%" stop-color="#B80E3B" />
+      <stop offset="100%" stop-color="#9E0A30" />
+    </linearGradient>
+
+    <!-- Overlap shadow gradient for depth -->
+    <linearGradient id="dcOverlapShadow" x1="110" y1="120" x2="135" y2="155" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D31D4D" />
+      <stop offset="100%" stop-color="#8A0627" />
+    </linearGradient>
+
+    <!-- Bottom Left 3D Facet -->
+    <linearGradient id="dcFacetLeft" x1="95" y1="180" x2="120" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CC1844" />
+      <stop offset="100%" stop-color="#A80E34" />
+    </linearGradient>
+
+    <!-- Bottom Right 3D Facet -->
+    <linearGradient id="dcFacetRight" x1="145" y1="180" x2="120" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ED5078" />
+      <stop offset="100%" stop-color="#D4204D" />
+    </linearGradient>
+
+    <!-- Soft drop shadow filter -->
+    <filter id="dcLogoShadow" x="12" y="15" width="216" height="210" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#D81E5B" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dcLogoShadow)">
+    <!-- 1. Left Outer Arch Ribbon -->
+    <path 
+      d="M120 62 
+         C98 38, 64 30, 42 50 
+         C18 72, 18 108, 44 142 
+         L94 182 
+         L108 166 
+         L62 128 
+         C42 104, 42 80, 56 66 
+         C70 52, 94 56, 112 76 
+         Z" 
+      fill="url(#dcRibbonLeft)" 
+    />
+
+    <!-- 2. Right Outer Arch Ribbon -->
+    <path 
+      d="M120 62 
+         C142 38, 176 30, 198 50 
+         C222 72, 222 108, 196 142 
+         L146 182 
+         L132 166 
+         L178 128 
+         C198 104, 198 80, 184 66 
+         C170 52, 146 56, 128 76 
+         Z" 
+      fill="url(#dcRibbonRight)" 
+    />
+
+    <!-- 3. Left Inner Loop (Passes underneath center crossover) -->
+    <path 
+      d="M120 62 
+         C112 76, 90 102, 90 128 
+         C90 144, 100 158, 114 168 
+         L146 182 
+         L158 166 
+         L130 150 
+         C120 142, 112 134, 112 124 
+         C112 110, 122 88, 128 76 
+         Z" 
+      fill="url(#dcRibbonLeft)" 
+    />
+
+    <!-- 4. Right Inner Loop (Passes over center crossover to bottom left) -->
+    <path 
+      d="M120 62 
+         C128 76, 150 102, 150 128 
+         C150 144, 140 158, 126 168 
+         L94 182 
+         L82 166 
+         L110 150 
+         C120 142, 128 134, 128 124 
+         C128 110, 118 88, 112 76 
+         Z" 
+      fill="url(#dcOverlapShadow)" 
+    />
+
+    <!-- 5. Bottom Left Faceted Point (Darker Rose) -->
+    <path 
+      d="M94 182 
+         L120 208 
+         L120 188 
+         L107 175 
+         Z" 
+      fill="url(#dcFacetLeft)" 
+    />
+
+    <!-- 6. Bottom Right Faceted Point (Lighter Rose Pink) -->
+    <path 
+      d="M146 182 
+         L120 208 
+         L120 188 
+         L133 175 
+         Z" 
+      fill="url(#dcFacetRight)" 
+    />
+
+    <!-- 7. Center Top Cleft Joiner -->
+    <path 
+      d="M120 62 C117 67, 115 72, 112 76 L128 76 C125 72, 123 67, 120 62 Z" 
+      fill="#E94872" 
+    />
+  </g>
+</svg>
