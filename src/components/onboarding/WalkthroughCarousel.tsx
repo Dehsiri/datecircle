@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '../ui/Button';
+import { assetUrl } from '../../lib/utils';
 
 interface WalkthroughCarouselProps {
   onGetStarted: () => void;
@@ -20,33 +21,33 @@ const SLIDES: Slide[] = [
     id: 1,
     title: 'Algorithm',
     desc: 'Users going through a vetting process to ensure you never match with bots.',
-    image: '/assets/onboarding-algorithm.jpg',
+    image: assetUrl('/assets/onboarding-algorithm.jpg'),
     previewImages: [
-      '/assets/onboarding-matches.jpg',
-      '/assets/onboarding-algorithm.jpg',
-      '/assets/abimbola-ayo.jpg',
+      assetUrl('/assets/onboarding-matches.jpg'),
+      assetUrl('/assets/onboarding-algorithm.jpg'),
+      assetUrl('/assets/abimbola-ayo.jpg'),
     ],
   },
   {
     id: 2,
     title: 'Matches',
     desc: 'We match you with people that have a large array of similar interests.',
-    image: '/assets/onboarding-matches.jpg',
+    image: assetUrl('/assets/onboarding-matches.jpg'),
     previewImages: [
-      '/assets/onboarding-algorithm.jpg',
-      '/assets/onboarding-matches.jpg',
-      '/assets/onboarding-premium.jpg',
+      assetUrl('/assets/onboarding-algorithm.jpg'),
+      assetUrl('/assets/onboarding-matches.jpg'),
+      assetUrl('/assets/onboarding-premium.jpg'),
     ],
   },
   {
     id: 3,
     title: 'Premium',
     desc: 'Sign up today and enjoy the first month of premium benefits on us.',
-    image: '/assets/onboarding-premium.jpg',
+    image: assetUrl('/assets/onboarding-premium.jpg'),
     previewImages: [
-      '/assets/onboarding-matches.jpg',
-      '/assets/onboarding-premium.jpg',
-      '/assets/onboarding-algorithm.jpg',
+      assetUrl('/assets/onboarding-matches.jpg'),
+      assetUrl('/assets/onboarding-premium.jpg'),
+      assetUrl('/assets/onboarding-algorithm.jpg'),
     ],
   },
 ];

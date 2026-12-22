@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { UserProfile, DateVibe } from '../../types';
 import { SEED_PROFILES } from '../../lib/mockData';
+import { assetUrl } from '../../lib/utils';
 import confetti from 'canvas-confetti';
 
 interface PlanDateScreenProps {
@@ -183,7 +184,7 @@ export const PlanDateScreen: React.FC<PlanDateScreenProps> = ({
         {/* Match Partner Header Banner (Pink soft pill) */}
         <div className="bg-[#FDF2F4] rounded-2xl sm:rounded-3xl p-3.5 flex items-center gap-3.5 shadow-2xs">
           <img
-            src={activePartner.avatarUrl || '/assets/abimbola-ayo.jpg'}
+            src={activePartner.avatarUrl || assetUrl('/assets/abimbola-ayo.jpg')}
             alt={activePartner.fullName}
             className="w-11 h-11 rounded-full object-cover shadow-2xs border border-white/80 shrink-0"
           />

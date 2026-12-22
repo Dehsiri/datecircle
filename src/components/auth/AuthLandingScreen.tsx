@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '../ui/Button';
+import { assetUrl } from '../../lib/utils';
 
 interface AuthLandingScreenProps {
   onContinueWithEmail: () => void;
@@ -43,7 +44,7 @@ export const AuthLandingScreen: React.FC<AuthLandingScreenProps> = ({
           className="w-20 h-20 sm:w-28 sm:h-28 mb-4 sm:mb-8 flex items-center justify-center shrink-0"
         >
           <img
-            src="/assets/datecircle-logo.svg"
+            src={assetUrl('/assets/datecircle-logo.svg')}
             alt="Date Circle Logo"
             className="w-full h-full object-contain filter drop-shadow-md"
           />

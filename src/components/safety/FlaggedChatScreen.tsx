@@ -4,6 +4,7 @@ import { ChevronLeft, SlidersHorizontal, AlertTriangle } from 'lucide-react';
 import { UserProfile } from '../../types';
 import { SEED_PROFILES } from '../../lib/mockData';
 import { ReportModal } from './ReportModal';
+import { assetUrl } from '../../lib/utils';
 
 interface FlaggedChatScreenProps {
   partner?: UserProfile | null;
@@ -66,7 +67,7 @@ export const FlaggedChatScreen: React.FC<FlaggedChatScreenProps> = ({
           {/* Profile Avatar & Info */}
           <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
             <img
-              src={activePartner.avatarUrl || '/assets/abimbola-ayo.jpg'}
+              src={activePartner.avatarUrl || assetUrl('/assets/abimbola-ayo.jpg')}
               alt={activePartner.fullName}
               className="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover shadow-2xs border border-white/80 shrink-0"
             />

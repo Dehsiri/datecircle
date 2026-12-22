@@ -4,6 +4,7 @@ import { UserProfile } from '../../types';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../ui/Button';
 import { Sparkles, MessageCircle, Heart } from 'lucide-react';
+import { assetUrl } from '../../lib/utils';
 
 interface MatchCelebrationModalProps {
   matchedProfile: UserProfile | null;
@@ -50,7 +51,7 @@ export const MatchCelebrationModal: React.FC<MatchCelebrationModalProps> = ({
             {/* Current User Avatar */}
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-4 border-white shadow-lg absolute left-10 sm:left-14 z-10">
               <img
-                src={user?.avatarUrl || '/assets/man-striped-sweater.jpg'}
+                src={user?.avatarUrl || assetUrl('/assets/man-striped-sweater.jpg')}
                 alt="You"
                 className="w-full h-full object-cover"
               />

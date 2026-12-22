@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { UserProfile, DateVibe } from '../../types';
 import { ChevronLeft, SlidersHorizontal, Utensils, Coffee, Film, Check } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { assetUrl } from '../../lib/utils';
 
 interface PlanDateModalProps {
   partner: UserProfile | null;
@@ -124,7 +125,7 @@ export const PlanDateModal: React.FC<PlanDateModalProps> = ({
             {/* Partner Header Banner */}
             <div className="bg-[#FDF2F4] rounded-2xl p-3.5 flex items-center gap-3.5 shadow-2xs">
               <img
-                src={partner.avatarUrl || '/assets/abimbola-ayo.jpg'}
+                src={partner.avatarUrl || assetUrl('/assets/abimbola-ayo.jpg')}
                 alt={partner.fullName}
                 className="w-11 h-11 rounded-full object-cover shadow-2xs border border-white/80 shrink-0"
               />

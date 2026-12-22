@@ -3,6 +3,7 @@ import { Copy, Heart, Calendar, MessageSquare, User, SlidersHorizontal } from 'l
 import { useDating } from '../../context/DatingContext';
 import { useAuth } from '../../context/AuthContext';
 import { ActiveTab } from '../../types';
+import { assetUrl } from '../../lib/utils';
 
 interface AppHeaderProps {
   onOpenPreferences?: () => void;
@@ -30,7 +31,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onOpenPreferences }) => {
         >
           <div className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
             <img
-              src="/assets/datecircle-logo.svg"
+              src={assetUrl('/assets/datecircle-logo.svg')}
               alt="Date Circle"
               className="w-full h-full object-contain"
             />

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { assetUrl } from '../../lib/utils';
 
 interface SplashScreenProps {
   onComplete: () => void;
@@ -24,7 +25,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
         {/* Intertwined Heart Logo */}
         <div className="w-24 h-24 sm:w-28 sm:h-28 relative flex items-center justify-center mb-6">
           <img
-            src="/assets/datecircle-logo.svg"
+            src={assetUrl('/assets/datecircle-logo.svg')}
             alt="Date Circle Logo"
             className="w-full h-full object-contain filter drop-shadow-xs"
           />
