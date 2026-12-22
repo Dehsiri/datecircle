@@ -146,11 +146,10 @@ export const WalkthroughCarousel: React.FC<WalkthroughCarouselProps> = ({
             <button
               key={s.id}
               onClick={() => setCurrentSlide(idx)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                idx === currentSlide
-                  ? 'bg-[#E53950] w-2.5 h-2.5'
-                  : 'bg-gray-200 hover:bg-gray-300'
-              }`}
+              className={`w-2 h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === currentSlide
+                ? 'bg-[#E53950] w-2.5 h-2.5'
+                : 'bg-gray-200 hover:bg-gray-300'
+                }`}
               aria-label={`Go to slide ${idx + 1}`}
             />
           ))}

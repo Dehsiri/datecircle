@@ -50,27 +50,24 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ onOpenPreferences }) => {
               <button
                 key={item.id}
                 onClick={() => setActiveTab(item.id)}
-                className={`flex items-center gap-2 px-3.5 lg:px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer relative ${
-                  isActive
-                    ? 'bg-white text-rose-primary shadow-sm shadow-black/5 font-extrabold'
-                    : 'text-gray-500 hover:text-slate-midnight hover:bg-white/50'
-                }`}
+                className={`flex items-center gap-2 px-3.5 lg:px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer relative ${isActive
+                  ? 'bg-white text-rose-primary shadow-sm shadow-black/5 font-extrabold'
+                  : 'text-gray-500 hover:text-slate-midnight hover:bg-white/50'
+                  }`}
                 aria-label={item.label}
               >
                 <Icon
-                  className={`w-4 h-4 ${
-                    isActive ? 'text-rose-primary stroke-[2.5]' : 'stroke-[2]'
-                  }`}
+                  className={`w-4 h-4 ${isActive ? 'text-rose-primary stroke-[2.5]' : 'stroke-[2]'
+                    }`}
                 />
                 <span>{item.label}</span>
 
                 {typeof item.count === 'number' && item.count > 0 && (
                   <span
-                    className={`text-[10px] font-extrabold px-1.5 py-0.2 rounded-full min-w-[18px] text-center leading-tight ${
-                      isActive
-                        ? 'bg-rose-primary text-white'
-                        : 'bg-gray-200 text-gray-700'
-                    }`}
+                    className={`text-[10px] font-extrabold px-1.5 py-0.2 rounded-full min-w-[18px] text-center leading-tight ${isActive
+                      ? 'bg-rose-primary text-white'
+                      : 'bg-gray-200 text-gray-700'
+                      }`}
                   >
                     {item.count}
                   </span>

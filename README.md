@@ -2,6 +2,8 @@
 
 An intentional dating application designed and developed to eliminate post-match fatigue and bridge the gap between online matches and authentic in-person meetups.
 
+🌐 **Live Demo:** [https://dehsiri.github.io/datecircle/](https://dehsiri.github.io/datecircle/)
+
 ---
 
 ## ✨ Key Features
